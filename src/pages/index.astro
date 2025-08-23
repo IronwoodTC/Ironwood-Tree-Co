@@ -21,7 +21,12 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 		
 		<!-- Performance Hints -->
-		<meta name="theme-color" content="#16a34a">
+		<meta name="theme-color" content="#0d6efd">
+		
+		<!-- Google Fonts -->
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 		<title>Ironwood Tree Co - Professional Tree Services Tulsa | Tree Removal & Care</title>
 		<meta name="description" content="Professional tree services in Tulsa, Broken Arrow & Oklahoma areas. Expert tree removal, pruning, trimming & emergency care. Licensed & insured.">
 		
@@ -182,37 +187,114 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 			]
 		}
 		</script>
+		
+		<!-- Custom Styles Matching United Home Services -->
+		<style>
+			* {
+				font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+			}
+			
+			.btn-primary {
+				background: linear-gradient(135deg, #0d6efd 0%, #0654c4 100%);
+				border: none;
+				border-radius: 8px;
+				padding: 14px 32px;
+				font-weight: 600;
+				font-size: 16px;
+				transition: all 0.3s ease;
+				box-shadow: 0 4px 15px rgba(13, 110, 253, 0.3);
+			}
+			
+			.btn-primary:hover {
+				transform: translateY(-2px);
+				box-shadow: 0 8px 25px rgba(13, 110, 253, 0.4);
+			}
+			
+			.btn-outline {
+				border: 2px solid #0d6efd;
+				background: transparent;
+				color: #0d6efd;
+				border-radius: 8px;
+				padding: 12px 30px;
+				font-weight: 600;
+				transition: all 0.3s ease;
+			}
+			
+			.btn-outline:hover {
+				background: #0d6efd;
+				color: white;
+				transform: translateY(-1px);
+			}
+			
+			.service-card {
+				background: white;
+				border-radius: 16px;
+				padding: 32px;
+				box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+				transition: all 0.3s ease;
+				border: 1px solid #f1f5f9;
+			}
+			
+			.service-card:hover {
+				transform: translateY(-8px);
+				box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+			}
+			
+			.section-padding {
+				padding: 80px 0;
+			}
+			
+			.text-primary-blue {
+				color: #0d6efd;
+			}
+			
+			.text-dark {
+				color: #1e293b;
+			}
+			
+			.bg-light-blue {
+				background: linear-gradient(135deg, #f8faff 0%, #e3f2fd 100%);
+			}
+			
+			.hero-gradient {
+				background: linear-gradient(135deg, #0d6efd 0%, #0654c4 50%, #90cb36 100%);
+			}
+		</style>
 	</head>
-	<body class="bg-green-50">
+	<body class="bg-gray-50">
 		<!-- Header -->
-		<header class="bg-green-800 text-white shadow-lg">
+		<header class="bg-white shadow-sm border-b border-gray-100">
 			<nav class="container mx-auto px-4 py-4">
 				<div class="flex justify-between items-center">
 					<div class="flex items-center space-x-3">
-						<img src="/logo.svg" alt="Ironwood Tree Co Logo" class="h-10 w-auto">
-						<span class="text-2xl font-bold">Ironwood Tree Co</span>
+						<img src="/logo.svg" alt="Ironwood Tree Co Logo" class="h-12 w-auto">
+						<span class="text-2xl font-bold text-dark">Ironwood Tree Co</span>
 					</div>
-					<div class="hidden md:flex space-x-6">
-						<a href="/" class="hover:text-green-200 font-semibold">Home</a>
-						<a href="/services" class="hover:text-green-200">Services</a>
-						<a href="/about" class="hover:text-green-200">About</a>
-						<a href="/testimonials" class="hover:text-green-200">Testimonials</a>
-						<a href="/contact" class="hover:text-green-200">Contact</a>
-						<a href="tel:918-344-0813" class="bg-yellow-500 text-green-900 px-4 py-2 rounded-lg font-semibold hover:bg-yellow-400 transition duration-300">Call Now</a>
+					<div class="hidden lg:flex items-center space-x-8">
+						<a href="/" class="text-gray-700 hover:text-primary-blue font-medium transition-colors">Home</a>
+						<a href="/services" class="text-gray-700 hover:text-primary-blue font-medium transition-colors">Services</a>
+						<a href="/about" class="text-gray-700 hover:text-primary-blue font-medium transition-colors">About</a>
+						<a href="/testimonials" class="text-gray-700 hover:text-primary-blue font-medium transition-colors">Reviews</a>
+						<a href="/contact" class="text-gray-700 hover:text-primary-blue font-medium transition-colors">Contact</a>
+						<a href="tel:918-344-0813" class="btn-primary text-white text-decoration-none ml-4">Call (918) 344-0813</a>
 					</div>
-					<div class="md:hidden">
-						<button id="mobile-menu-button" class="text-white text-2xl">☰</button>
+					<div class="lg:hidden">
+						<button id="mobile-menu-button" class="text-gray-700 text-2xl p-2">
+							<svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+							</svg>
+						</button>
 					</div>
 				</div>
 				<!-- Mobile Menu -->
-				<div id="mobile-menu" class="hidden md:hidden mt-4 pb-4">
-					<div class="flex flex-col space-y-3">
-						<a href="/" class="hover:text-green-200 font-semibold">Home</a>
-						<a href="/services" class="hover:text-green-200">Services</a>
-						<a href="/about" class="hover:text-green-200">About</a>
-						<a href="/testimonials" class="hover:text-green-200">Testimonials</a>
-						<a href="/contact" class="hover:text-green-200">Contact</a>
-						<a href="tel:918-344-0813" class="bg-yellow-500 text-green-900 px-4 py-2 rounded-lg font-semibold hover:bg-yellow-400 transition duration-300 text-center w-fit">Call (918) 344-0813</a>
+				<div id="mobile-menu" class="hidden lg:hidden mt-4 pb-4 border-t border-gray-100 pt-4">
+					<div class="flex flex-col space-y-4">
+						<a href="/" class="text-gray-700 hover:text-primary-blue font-medium py-2">Home</a>
+						<a href="/services" class="text-gray-700 hover:text-primary-blue font-medium py-2">Services</a>
+						<a href="/about" class="text-gray-700 hover:text-primary-blue font-medium py-2">About</a>
+						<a href="/testimonials" class="text-gray-700 hover:text-primary-blue font-medium py-2">Reviews</a>
+						<a href="/contact" class="text-gray-700 hover:text-primary-blue font-medium py-2">Contact</a>
+						<a href="tel:918-344-0813" class="btn-primary text-white text-center mt-4 inline-block text-decoration-none">Call (918) 344-0813</a>
 					</div>
 				</div>
 			</nav>
@@ -232,94 +314,147 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		</script>
 
 		<!-- Hero Section -->
-		<section class="relative bg-gradient-to-br from-green-600 to-green-800 text-white py-20 overflow-hidden">
-			<div class="absolute inset-0 bg-black bg-opacity-40"></div>
-			<div class="absolute inset-0">
-				<img src="/images/0E3A4108.webp" alt="Ironwood Tree Co professional crew working with bucket truck and equipment at residential property in Tulsa" class="w-full h-full object-cover" loading="lazy">
-			</div>
-			<div class="relative z-10 container mx-auto px-4">
-				<div class="grid lg:grid-cols-2 gap-12 items-center">
+		<section class="bg-light-blue section-padding">
+			<div class="container mx-auto px-4">
+				<div class="grid lg:grid-cols-2 gap-16 items-center">
 					<!-- Hero Content -->
-					<div class="text-center lg:text-left">
-						<h1 class="text-5xl font-bold mb-6 text-white drop-shadow-lg">Professional Tree Services in Tulsa, OK</h1>
-						<p class="text-xl mb-8 text-white drop-shadow">Expert tree removal, pruning, and care services throughout Tulsa, Broken Arrow, and surrounding Oklahoma areas. Licensed, insured, and committed to keeping your property safe and beautiful.</p>
-						<div class="space-x-4">
-							<a href="tel:918-344-0813" class="bg-yellow-500 text-green-900 px-8 py-3 rounded-lg font-semibold hover:bg-yellow-400 transition duration-300 shadow-lg inline-block">Call (918) 344-0813</a>
-							<a href="#estimate-form" class="border-2 border-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-green-800 transition duration-300 shadow-lg inline-block">Get Free Quote</a>
+					<div>
+						<h1 class="text-5xl lg:text-6xl font-bold mb-6 text-dark leading-tight">Professional Tree Services in <span class="text-primary-blue">Tulsa, OK</span></h1>
+						<p class="text-xl mb-8 text-gray-600 leading-relaxed">Expert tree removal, pruning, and care services throughout Tulsa, Broken Arrow, and surrounding Oklahoma areas. Licensed, insured, and committed to keeping your property safe and beautiful.</p>
+						<div class="flex flex-col sm:flex-row gap-4">
+							<a href="tel:918-344-0813" class="btn-primary text-white text-decoration-none text-center">Call (918) 344-0813</a>
+							<a href="#estimate-form" class="btn-outline text-decoration-none text-center">Get Free Quote</a>
+						</div>
+						<div class="mt-8 flex items-center gap-6 text-sm text-gray-600">
+							<div class="flex items-center gap-2">
+								<svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+									<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+								</svg>
+								Licensed & Insured
+							</div>
+							<div class="flex items-center gap-2">
+								<svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+									<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+								</svg>
+								24/7 Emergency Service
+							</div>
+							<div class="flex items-center gap-2">
+								<svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+									<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+								</svg>
+								Free Estimates
+							</div>
 						</div>
 					</div>
 					
-					<!-- Contact Form -->
-					<div class="bg-white bg-opacity-95 p-8 rounded-lg shadow-xl">
-						<h2 class="text-2xl font-bold text-green-800 mb-6">Get Your Free Estimate</h2>
-						<form id="estimate-form" class="space-y-4" action="mailto:ironwoodtreeco@gmail.com" method="get" enctype="text/plain">
-							<div class="grid grid-cols-2 gap-4">
-								<div>
-									<input type="text" name="first_name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-green-500" placeholder="First Name *">
+					<!-- Hero Image -->
+					<div class="relative">
+						<div class="relative rounded-2xl overflow-hidden shadow-2xl">
+							<img src="/images/0E3A4108.webp" alt="Ironwood Tree Co professional crew working with bucket truck and equipment at residential property in Tulsa" class="w-full h-96 lg:h-[500px] object-cover" loading="lazy">
+							<div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+						</div>
+						<!-- Floating Contact Form -->
+						<div class="absolute -bottom-8 -left-8 bg-white p-6 rounded-xl shadow-xl border border-gray-100 hidden lg:block">
+							<div class="flex items-center gap-4">
+								<div class="bg-blue-100 p-3 rounded-full">
+									<svg class="w-6 h-6 text-primary-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+									</svg>
 								</div>
 								<div>
-									<input type="text" name="last_name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-green-500" placeholder="Last Name *">
+									<div class="font-semibold text-dark">Call for Free Estimate</div>
+									<div class="text-primary-blue font-bold">(918) 344-0813</div>
 								</div>
 							</div>
-							<div>
-								<input type="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-green-500" placeholder="Email Address *">
-							</div>
-							<div>
-								<input type="tel" name="phone" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-green-500" placeholder="Phone Number *">
-							</div>
-							<div>
-								<select name="service" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-green-500">
-									<option value="">Service Needed *</option>
-									<option value="tree-removal">Tree Removal</option>
-									<option value="tree-pruning">Tree Pruning/Trimming</option>
-									<option value="stump-grinding">Stump Grinding</option>
-									<option value="emergency-service">Emergency Service</option>
-									<option value="other">Other</option>
-								</select>
-							</div>
-							<div>
-								<textarea name="description" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-green-500" placeholder="Describe your tree service needs..."></textarea>
-							</div>
-							<button type="submit" class="w-full bg-green-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-green-700 transition duration-300">
-								Get Free Estimate
-							</button>
-							<p class="text-sm text-gray-600 text-center">
-								* Required fields. We respond within 2 hours!
-							</p>
-						</form>
+						</div>
 					</div>
 				</div>
 			</div>
 		</section>
 
 		<!-- Services Overview -->
-		<section class="py-16 bg-white">
+		<section class="section-padding bg-white">
 			<div class="container mx-auto px-4">
-				<h2 class="text-3xl font-bold text-center text-green-800 mb-12">Our Services</h2>
+				<div class="text-center mb-16">
+					<h2 class="text-4xl font-bold text-dark mb-4">Our <span class="text-primary-blue">Tree Services</span></h2>
+					<p class="text-xl text-gray-600 max-w-2xl mx-auto">Professional tree care solutions for residential and commercial properties throughout the Tulsa area</p>
+				</div>
+				
 				<div class="grid md:grid-cols-3 gap-8">
-					<div class="text-center p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300 bg-white">
-						<div class="mb-4">
-							<img src="/images/0E3A4048.webp" alt="Ironwood Tree Co professional tree service truck with equipment and 918-344-0813 contact information" class="w-full h-48 object-cover rounded-lg mb-4" loading="lazy">
+					<div class="service-card text-center">
+						<div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+							<svg class="w-10 h-10 text-primary-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+							</svg>
 						</div>
-						<h3 class="text-xl font-semibold mb-3 text-green-700">Tree Removal</h3>
-						<p class="text-gray-600 mb-4">Safe and efficient removal of dangerous, diseased, or unwanted trees with professional equipment.</p>
-						<a href="tel:918-344-0813" class="bg-green-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-green-700 transition duration-300 inline-block">Get Quote</a>
+						<h3 class="text-2xl font-bold mb-4 text-dark">Tree Removal</h3>
+						<p class="text-gray-600 mb-6 leading-relaxed">Safe and efficient removal of dangerous, diseased, or unwanted trees using professional equipment and certified arborists.</p>
+						<a href="tel:918-344-0813" class="btn-primary text-white text-decoration-none">Get Quote</a>
 					</div>
-					<div class="text-center p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300 bg-white">
-						<div class="mb-4">
-							<img src="/images/0E3A4256.webp" alt="Ironwood Tree Co arborist in safety gear assessing residential tree pruning work" class="w-full h-48 object-cover rounded-lg mb-4" loading="lazy">
+					
+					<div class="service-card text-center">
+						<div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+							<svg class="w-10 h-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h1m4 0h1m-6 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+							</svg>
 						</div>
-						<h3 class="text-xl font-semibold mb-3 text-green-700">Tree Pruning</h3>
-						<p class="text-gray-600 mb-4">Expert pruning and trimming to maintain tree health, safety, and aesthetic appeal.</p>
-						<a href="#estimate-form" class="bg-green-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-green-700 transition duration-300 inline-block">Get Quote</a>
+						<h3 class="text-2xl font-bold mb-4 text-dark">Tree Pruning</h3>
+						<p class="text-gray-600 mb-6 leading-relaxed">Expert pruning and trimming to maintain tree health, improve safety, and enhance your property's aesthetic appeal.</p>
+						<a href="/contact" class="btn-outline text-decoration-none">Schedule Service</a>
 					</div>
-					<div class="text-center p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300 bg-white">
-						<div class="mb-4">
-							<img src="/images/0E3A4312.webp" alt="Emergency tree service response equipment ready for storm damage cleanup in Oklahoma" class="w-full h-48 object-cover rounded-lg mb-4" loading="lazy">
+					
+					<div class="service-card text-center">
+						<div class="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6">
+							<svg class="w-10 h-10 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.865-.833-2.631 0L4.268 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+							</svg>
 						</div>
-						<h3 class="text-xl font-semibold mb-3 text-green-700">Emergency Service</h3>
-						<p class="text-gray-600 mb-4">24/7 emergency tree removal for storm damage and hazardous situations.</p>
-						<a href="tel:918-344-0813" class="bg-red-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-red-700 transition duration-300 inline-block">Call Now!</a>
+						<h3 class="text-2xl font-bold mb-4 text-dark">Emergency Service</h3>
+						<p class="text-gray-600 mb-6 leading-relaxed">24/7 emergency response for storm damage, fallen trees, and hazardous situations threatening your property.</p>
+						<a href="tel:918-344-0813" class="btn-primary bg-red-600 hover:bg-red-700 text-white text-decoration-none">Call Now!</a>
+					</div>
+				</div>
+				
+				<!-- Additional Services Grid -->
+				<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mt-16">
+					<div class="text-center p-6">
+						<div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+							<svg class="w-8 h-8 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+							</svg>
+						</div>
+						<h4 class="font-semibold text-dark mb-2">Stump Grinding</h4>
+						<p class="text-sm text-gray-600">Complete stump removal services</p>
+					</div>
+					
+					<div class="text-center p-6">
+						<div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+							<svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+							</svg>
+						</div>
+						<h4 class="font-semibold text-dark mb-2">Tree Health</h4>
+						<p class="text-sm text-gray-600">Assessment and treatment</p>
+					</div>
+					
+					<div class="text-center p-6">
+						<div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+							<svg class="w-8 h-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+							</svg>
+						</div>
+						<h4 class="font-semibold text-dark mb-2">Land Clearing</h4>
+						<p class="text-sm text-gray-600">Site preparation services</p>
+					</div>
+					
+					<div class="text-center p-6">
+						<div class="w-16 h-16 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4">
+							<svg class="w-8 h-8 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+							</svg>
+						</div>
+						<h4 class="font-semibold text-dark mb-2">Free Estimates</h4>
+						<p class="text-sm text-gray-600">No obligation consultations</p>
 					</div>
 				</div>
 			</div>
