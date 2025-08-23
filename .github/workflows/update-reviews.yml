@@ -1,0 +1,58 @@
+name: Update Google Reviews
+
+on:
+  # Run daily at 6 AM UTC (1 AM EST)
+  schedule:
+    - cron: '0 6 * * *'
+  
+  # Allow manual triggering
+  workflow_dispatch:
+
+jobs:
+  update-reviews:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        cache: 'npm'
+        
+    - name: Install dependencies
+      run: npm ci
+      
+    - name: Create data directory
+      run: mkdir -p src/data
+      
+    - name: Fetch Google Reviews
+      env:
+        GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+      run: node scripts/fetch-reviews.js
+      
+    - name: Check for changes
+      id: git-check
+      run: |
+        git diff --exit-code src/data/reviews.json || echo "changed=true" >> $GITHUB_OUTPUT
+        
+    - name: Commit and push if changes
+      if: steps.git-check.outputs.changed == 'true'
+      run: |
+        git config --local user.email "action@github.com"
+        git config --local user.name "GitHub Action"
+        git add src/data/reviews.json
+        git commit -m "🤖 Auto-update Google Reviews - $(date)"
+        git push
+        
+    - name: Build and deploy
+      if: steps.git-check.outputs.changed == 'true'
+      run: |
+        npm run build
+        echo "✅ Reviews updated and site rebuilt"
+        
+    - name: No changes
+      if: steps.git-check.outputs.changed != 'true'
+      run: echo "📝 No new reviews found"
