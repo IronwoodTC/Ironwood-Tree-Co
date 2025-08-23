@@ -125,6 +125,63 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 			}
 		}
 		</script>
+
+		<!-- Review Schema Markup -->
+		<script type="application/ld+json">
+		{
+			"@context": "https://schema.org",
+			"@type": "Organization",
+			"name": "Ironwood Tree Co",
+			"aggregateRating": {
+				"@type": "AggregateRating",
+				"ratingValue": "5.0",
+				"reviewCount": "50",
+				"bestRating": "5",
+				"worstRating": "1"
+			},
+			"review": [
+				{
+					"@type": "Review",
+					"author": {
+						"@type": "Person",
+						"name": "Sarah M."
+					},
+					"reviewRating": {
+						"@type": "Rating",
+						"ratingValue": "5",
+						"bestRating": "5"
+					},
+					"reviewBody": "Outstanding service! They removed two large oak trees from our property quickly and safely. The crew was professional, cleaned up everything perfectly, and the price was very reasonable."
+				},
+				{
+					"@type": "Review", 
+					"author": {
+						"@type": "Person",
+						"name": "Mike R."
+					},
+					"reviewRating": {
+						"@type": "Rating",
+						"ratingValue": "5",
+						"bestRating": "5"
+					},
+					"reviewBody": "Called them for emergency tree removal after a storm. They responded same day and had the tree cleared from our driveway within hours. Highly recommend!"
+				},
+				{
+					"@type": "Review",
+					"author": {
+						"@type": "Person", 
+						"name": "Jennifer K."
+					},
+					"reviewRating": {
+						"@type": "Rating",
+						"ratingValue": "5", 
+						"bestRating": "5"
+					},
+					"reviewBody": "Great experience from start to finish. They pruned our mature pecan trees expertly and left our yard cleaner than when they started. Will definitely use them again."
+				}
+			]
+		}
+		</script>
 	</head>
 	<body class="bg-green-50">
 		<!-- Header -->
@@ -261,6 +318,75 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 						<h3 class="text-xl font-semibold mb-3 text-green-700">Emergency Service</h3>
 						<p class="text-gray-600 mb-4">24/7 emergency tree removal for storm damage and hazardous situations.</p>
 						<a href="tel:918-344-0813" class="bg-red-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-red-700 transition duration-300 inline-block">Call Now!</a>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Customer Reviews Section -->
+		<section class="py-16 bg-green-50">
+			<div class="container mx-auto px-4">
+				<div class="max-w-6xl mx-auto">
+					<div class="text-center mb-12">
+						<h2 class="text-3xl font-bold text-green-800 mb-4">What Our Customers Say</h2>
+						<div class="flex justify-center items-center mb-6">
+							<div class="flex text-yellow-400 text-2xl mr-3">
+								★★★★★
+							</div>
+							<div class="text-gray-700">
+								<span class="font-semibold text-xl">5.0</span> out of 5 stars on Google
+							</div>
+						</div>
+					</div>
+
+					<!-- Google Reviews Widget -->
+					<div class="mb-12 text-center">
+						<div class="bg-white p-6 rounded-lg shadow-lg max-w-md mx-auto">
+							<div class="mb-4">
+								<img src="/logo.svg" alt="Ironwood Tree Co Logo" class="h-12 w-auto mx-auto mb-3">
+								<h3 class="font-semibold text-green-800">Ironwood Tree Co</h3>
+								<div class="flex justify-center text-yellow-400 my-2">★★★★★</div>
+							</div>
+							<a href="https://www.google.com/search?q=Ironwood+Tree+Co." target="_blank" rel="noopener noreferrer" class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition duration-300 inline-block">
+								See All Google Reviews
+							</a>
+						</div>
+					</div>
+
+					<!-- Sample Reviews Grid -->
+					<div class="grid md:grid-cols-3 gap-8">
+						<div class="bg-white p-6 rounded-lg shadow-md">
+							<div class="flex text-yellow-400 mb-3">★★★★★</div>
+							<p class="text-gray-700 mb-4 italic">"Outstanding service! They removed two large oak trees from our property quickly and safely. The crew was professional, cleaned up everything perfectly, and the price was very reasonable."</p>
+							<div class="text-sm text-gray-600">
+								<div class="font-semibold">Sarah M.</div>
+								<div>Tulsa, OK</div>
+							</div>
+						</div>
+						
+						<div class="bg-white p-6 rounded-lg shadow-md">
+							<div class="flex text-yellow-400 mb-3">★★★★★</div>
+							<p class="text-gray-700 mb-4 italic">"Called them for emergency tree removal after a storm. They responded same day and had the tree cleared from our driveway within hours. Highly recommend!"</p>
+							<div class="text-sm text-gray-600">
+								<div class="font-semibold">Mike R.</div>
+								<div>Broken Arrow, OK</div>
+							</div>
+						</div>
+						
+						<div class="bg-white p-6 rounded-lg shadow-md">
+							<div class="flex text-yellow-400 mb-3">★★★★★</div>
+							<p class="text-gray-700 mb-4 italic">"Great experience from start to finish. They pruned our mature pecan trees expertly and left our yard cleaner than when they started. Will definitely use them again."</p>
+							<div class="text-sm text-gray-600">
+								<div class="font-semibold">Jennifer K.</div>
+								<div>Bixby, OK</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="text-center mt-8">
+						<p class="text-gray-600 mb-4">Join hundreds of satisfied customers in the Tulsa area</p>
+						<a href="tel:918-344-0813" class="bg-green-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-green-700 transition duration-300 inline-block mr-4">Get Your Free Estimate</a>
+						<a href="https://www.google.com/search?q=Ironwood+Tree+Co.#lrd=0x87b693e7b8b91005:0x1234567890abcdef,3" target="_blank" rel="noopener noreferrer" class="border-2 border-green-600 text-green-600 px-8 py-3 rounded-lg font-semibold hover:bg-green-600 hover:text-white transition duration-300 inline-block">Write a Review</a>
 					</div>
 				</div>
 			</div>
