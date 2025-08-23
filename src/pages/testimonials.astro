@@ -20,7 +20,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 		
 		<!-- Performance Hints -->
-		<meta name="theme-color" content="#16a34a">
+		<meta name="theme-color" content="#0d6efd">
 		<title>Customer Testimonials - Ironwood Tree Co | Google Reviews Tulsa</title>
 		<meta name="description" content="Read verified customer reviews and testimonials for Ironwood Tree Co tree services in Tulsa, Broken Arrow & Oklahoma. 5-star rated tree removal & care.">
 		
@@ -32,6 +32,11 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 			gtag('js', new Date());
 			gtag('config', 'G-PLACEHOLDER');
 		</script>
+		
+		<!-- Google Fonts -->
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 		
 		<!-- Testimonials Schema Markup -->
 		<script type="application/ld+json">
@@ -49,37 +54,110 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 			}
 		}
 		</script>
+		
+		<!-- Custom Styles Matching United Home Services -->
+		<style>
+			* {
+				font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+			}
+			
+			.btn-primary {
+				background: linear-gradient(135deg, #0d6efd 0%, #0654c4 100%);
+				border: none;
+				border-radius: 8px;
+				padding: 14px 32px;
+				font-weight: 600;
+				font-size: 16px;
+				transition: all 0.3s ease;
+				box-shadow: 0 4px 15px rgba(13, 110, 253, 0.3);
+			}
+			
+			.btn-primary:hover {
+				transform: translateY(-2px);
+				box-shadow: 0 8px 25px rgba(13, 110, 253, 0.4);
+			}
+			
+			.btn-outline {
+				border: 2px solid #0d6efd;
+				background: transparent;
+				color: #0d6efd;
+				border-radius: 8px;
+				padding: 12px 30px;
+				font-weight: 600;
+				transition: all 0.3s ease;
+			}
+			
+			.btn-outline:hover {
+				background: #0d6efd;
+				color: white;
+				transform: translateY(-1px);
+			}
+			
+			.service-card {
+				background: white;
+				border-radius: 16px;
+				padding: 32px;
+				box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+				transition: all 0.3s ease;
+				border: 1px solid #f1f5f9;
+			}
+			
+			.service-card:hover {
+				transform: translateY(-8px);
+				box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+			}
+			
+			.section-padding {
+				padding: 80px 0;
+			}
+			
+			.text-primary-blue {
+				color: #0d6efd;
+			}
+			
+			.text-dark {
+				color: #1e293b;
+			}
+			
+			.bg-light-blue {
+				background: linear-gradient(135deg, #f8faff 0%, #e3f2fd 100%);
+			}
+		</style>
 	</head>
-	<body class="bg-green-50">
+	<body class="bg-gray-50">
 		<!-- Header -->
-		<header class="bg-green-800 text-white shadow-lg">
+		<header class="bg-white shadow-sm border-b border-gray-100">
 			<nav class="container mx-auto px-4 py-4">
 				<div class="flex justify-between items-center">
 					<div class="flex items-center space-x-3">
-						<img src="/logo.svg" alt="Ironwood Tree Co Logo" class="h-10 w-auto">
-						<span class="text-2xl font-bold">Ironwood Tree Co</span>
+						<img src="/logo.svg" alt="Ironwood Tree Co Logo" class="h-12 w-auto">
+						<span class="text-2xl font-bold text-dark">Ironwood Tree Co</span>
 					</div>
-					<div class="hidden md:flex space-x-6">
-						<a href="/" class="hover:text-green-200">Home</a>
-						<a href="/services" class="hover:text-green-200">Services</a>
-						<a href="/about" class="hover:text-green-200">About</a>
-						<a href="/testimonials" class="text-green-200 font-semibold">Testimonials</a>
-						<a href="/contact" class="hover:text-green-200">Contact</a>
-						<a href="tel:918-344-0813" class="bg-yellow-500 text-green-900 px-4 py-2 rounded-lg font-semibold hover:bg-yellow-400 transition duration-300">Call Now</a>
+					<div class="hidden lg:flex items-center space-x-8">
+						<a href="/" class="text-gray-700 hover:text-primary-blue font-medium transition-colors">Home</a>
+						<a href="/services" class="text-gray-700 hover:text-primary-blue font-medium transition-colors">Services</a>
+						<a href="/about" class="text-gray-700 hover:text-primary-blue font-medium transition-colors">About</a>
+						<a href="/testimonials" class="text-primary-blue font-semibold transition-colors">Reviews</a>
+						<a href="/contact" class="text-gray-700 hover:text-primary-blue font-medium transition-colors">Contact</a>
+						<a href="tel:918-344-0813" class="btn-primary text-white text-decoration-none ml-4">Call (918) 344-0813</a>
 					</div>
-					<div class="md:hidden">
-						<button id="mobile-menu-button" class="text-white text-2xl">☰</button>
+					<div class="lg:hidden">
+						<button id="mobile-menu-button" class="text-gray-700 text-2xl p-2">
+							<svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+							</svg>
+						</button>
 					</div>
 				</div>
 				<!-- Mobile Menu -->
-				<div id="mobile-menu" class="hidden md:hidden mt-4 pb-4">
-					<div class="flex flex-col space-y-3">
-						<a href="/" class="hover:text-green-200">Home</a>
-						<a href="/services" class="hover:text-green-200">Services</a>
-						<a href="/about" class="hover:text-green-200">About</a>
-						<a href="/testimonials" class="text-green-200 font-semibold">Testimonials</a>
-						<a href="/contact" class="hover:text-green-200">Contact</a>
-						<a href="tel:918-344-0813" class="bg-yellow-500 text-green-900 px-4 py-2 rounded-lg font-semibold hover:bg-yellow-400 transition duration-300 text-center w-fit">Call (918) 344-0813</a>
+				<div id="mobile-menu" class="hidden lg:hidden mt-4 pb-4 border-t border-gray-100 pt-4">
+					<div class="flex flex-col space-y-4">
+						<a href="/" class="text-gray-700 hover:text-primary-blue font-medium py-2">Home</a>
+						<a href="/services" class="text-gray-700 hover:text-primary-blue font-medium py-2">Services</a>
+						<a href="/about" class="text-gray-700 hover:text-primary-blue font-medium py-2">About</a>
+						<a href="/testimonials" class="text-primary-blue font-semibold py-2">Reviews</a>
+						<a href="/contact" class="text-gray-700 hover:text-primary-blue font-medium py-2">Contact</a>
+						<a href="tel:918-344-0813" class="btn-primary text-white text-center mt-4 inline-block text-decoration-none">Call (918) 344-0813</a>
 					</div>
 				</div>
 			</nav>
@@ -99,26 +177,26 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		</script>
 
 		<!-- Page Header -->
-		<section class="bg-green-700 text-white py-16">
+		<section class="bg-light-blue section-padding">
 			<div class="container mx-auto px-4 text-center">
-				<h1 class="text-4xl font-bold mb-4">Customer Testimonials</h1>
-				<p class="text-xl max-w-3xl mx-auto mb-8">See what our satisfied customers in Tulsa, Broken Arrow, and surrounding Oklahoma areas have to say about our professional tree services</p>
+				<h1 class="text-5xl font-bold mb-6 text-dark">Customer <span class="text-primary-blue">Testimonials</span></h1>
+				<p class="text-xl max-w-3xl mx-auto mb-8 text-gray-600">See what our satisfied customers in Tulsa, Broken Arrow, and surrounding Oklahoma areas have to say about our professional tree services</p>
 				
 				<div class="flex justify-center items-center mb-6">
 					<div class="flex text-yellow-400 text-3xl mr-4">
 						★★★★★
 					</div>
-					<div class="text-white">
+					<div class="text-dark">
 						<span class="font-bold text-2xl">5.0</span>
 						<span class="text-lg">out of 5 stars</span>
 					</div>
 				</div>
 				
 				<div class="text-center">
-					<a href="https://www.google.com/search?q=Ironwood+Tree+Co." target="_blank" rel="noopener noreferrer" class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition duration-300 inline-block mr-4">
+					<a href="https://www.google.com/search?q=Ironwood+Tree+Co." target="_blank" rel="noopener noreferrer" class="btn-primary text-white text-decoration-none mr-4">
 						View on Google
 					</a>
-					<a href="https://www.google.com/search?q=Ironwood+Tree+Co.#lrd=0x87b693e7b8b91005:0x1234567890abcdef,3" target="_blank" rel="noopener noreferrer" class="border-2 border-white px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-green-700 transition duration-300 inline-block">
+					<a href="https://www.google.com/search?q=Ironwood+Tree+Co.#lrd=0x87b693e7b8b91005:0x1234567890abcdef,3" target="_blank" rel="noopener noreferrer" class="btn-outline text-decoration-none">
 						Write a Review
 					</a>
 				</div>
@@ -131,11 +209,11 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 				<div class="max-w-6xl mx-auto">
 					<!-- Review Stats -->
 					<div class="text-center mb-12">
-						<div class="bg-green-50 p-8 rounded-lg inline-block">
+						<div class="bg-light-blue p-8 rounded-lg inline-block">
 							<div class="flex items-center justify-center mb-4">
 								<img src="/logo.svg" alt="Ironwood Tree Co Logo" class="h-16 w-auto mr-4">
 								<div>
-									<h2 class="text-2xl font-bold text-green-800">Ironwood Tree Co</h2>
+									<h2 class="text-2xl font-bold text-dark">Ironwood Tree Co</h2>
 									<div class="flex text-yellow-400 text-xl">★★★★★</div>
 									<p class="text-gray-600">Based on <span id="review-count" class="font-semibold">50+</span> Google Reviews</p>
 								</div>
@@ -150,81 +228,81 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 					<!-- Load More Button -->
 					<div class="text-center mt-12">
-						<button id="load-more-reviews" class="bg-green-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-green-700 transition duration-300 hidden">
+						<button id="load-more-reviews" class="btn-primary text-white hidden">
 							Load More Reviews
 						</button>
 					</div>
 
 					<!-- Manual Backup Reviews (in case API fails) -->
 					<div id="backup-reviews" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-						<div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-green-500">
+						<div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-primary-blue">
 							<div class="flex items-center mb-4">
 								<div class="flex text-yellow-400 mr-2">★★★★★</div>
 								<span class="text-sm text-gray-500">Google Review</span>
 							</div>
 							<p class="text-gray-700 mb-4 italic">"Outstanding service! They removed two large oak trees from our property quickly and safely. The crew was professional, cleaned up everything perfectly, and the price was very reasonable. I highly recommend Ironwood Tree Co for any tree service needs."</p>
 							<div class="text-sm">
-								<div class="font-semibold text-green-700">Sarah M.</div>
+								<div class="font-semibold text-primary-blue">Sarah M.</div>
 								<div class="text-gray-600">Tulsa, OK</div>
 							</div>
 						</div>
 
-						<div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-green-500">
+						<div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-primary-blue">
 							<div class="flex items-center mb-4">
 								<div class="flex text-yellow-400 mr-2">★★★★★</div>
 								<span class="text-sm text-gray-500">Google Review</span>
 							</div>
 							<p class="text-gray-700 mb-4 italic">"Called them for emergency tree removal after a storm. They responded same day and had the tree cleared from our driveway within hours. Professional, fast, and fairly priced. Will definitely use them again!"</p>
 							<div class="text-sm">
-								<div class="font-semibold text-green-700">Mike R.</div>
+								<div class="font-semibold text-primary-blue">Mike R.</div>
 								<div class="text-gray-600">Broken Arrow, OK</div>
 							</div>
 						</div>
 
-						<div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-green-500">
+						<div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-primary-blue">
 							<div class="flex items-center mb-4">
 								<div class="flex text-yellow-400 mr-2">★★★★★</div>
 								<span class="text-sm text-gray-500">Google Review</span>
 							</div>
 							<p class="text-gray-700 mb-4 italic">"Great experience from start to finish. They pruned our mature pecan trees expertly and left our yard cleaner than when they started. The team was knowledgeable about proper pruning techniques. Highly recommend!"</p>
 							<div class="text-sm">
-								<div class="font-semibold text-green-700">Jennifer K.</div>
+								<div class="font-semibold text-primary-blue">Jennifer K.</div>
 								<div class="text-gray-600">Bixby, OK</div>
 							</div>
 						</div>
 
-						<div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-green-500">
+						<div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-primary-blue">
 							<div class="flex items-center mb-4">
 								<div class="flex text-yellow-400 mr-2">★★★★★</div>
 								<span class="text-sm text-gray-500">Google Review</span>
 							</div>
 							<p class="text-gray-700 mb-4 italic">"Ironwood Tree Co did an excellent job removing a dangerous tree near our power lines. They were careful, professional, and cleaned up thoroughly. Fair pricing and great communication throughout the process."</p>
 							<div class="text-sm">
-								<div class="font-semibold text-green-700">David L.</div>
+								<div class="font-semibold text-primary-blue">David L.</div>
 								<div class="text-gray-600">Owasso, OK</div>
 							</div>
 						</div>
 
-						<div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-green-500">
+						<div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-primary-blue">
 							<div class="flex items-center mb-4">
 								<div class="flex text-yellow-400 mr-2">★★★★★</div>
 								<span class="text-sm text-gray-500">Google Review</span>
 							</div>
 							<p class="text-gray-700 mb-4 italic">"Best tree service in Tulsa! They trimmed several large trees on our property and did stump grinding. Professional crew, fair prices, and excellent cleanup. We'll definitely use them for all our future tree needs."</p>
 							<div class="text-sm">
-								<div class="font-semibold text-green-700">Lisa H.</div>
+								<div class="font-semibold text-primary-blue">Lisa H.</div>
 								<div class="text-gray-600">Jenks, OK</div>
 							</div>
 						</div>
 
-						<div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-green-500">
+						<div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-primary-blue">
 							<div class="flex items-center mb-4">
 								<div class="flex text-yellow-400 mr-2">★★★★★</div>
 								<span class="text-sm text-gray-500">Google Review</span>
 							</div>
 							<p class="text-gray-700 mb-4 italic">"Called for a free estimate and they came out the same day. Very knowledgeable about tree health and gave great advice. The tree removal was done perfectly with no damage to our property. Highly satisfied!"</p>
 							<div class="text-sm">
-								<div class="font-semibold text-green-700">Robert T.</div>
+								<div class="font-semibold text-primary-blue">Robert T.</div>
 								<div class="text-gray-600">Sand Springs, OK</div>
 							</div>
 						</div>
@@ -234,28 +312,28 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		</section>
 
 		<!-- CTA Section -->
-		<section class="py-16 bg-green-800 text-white">
+		<section class="section-padding bg-dark text-white">
 			<div class="container mx-auto px-4 text-center">
 				<h2 class="text-3xl font-bold mb-4">Ready to Join Our Satisfied Customers?</h2>
 				<p class="text-xl mb-8 max-w-2xl mx-auto">Experience the professional tree service that Tulsa area customers rave about</p>
 				<div class="space-x-4">
-					<a href="tel:918-344-0813" class="bg-yellow-500 text-green-900 px-8 py-3 rounded-lg font-semibold hover:bg-yellow-400 transition duration-300 inline-block">Call (918) 344-0813</a>
-					<a href="/contact" class="border-2 border-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-green-800 transition duration-300 inline-block">Get Free Estimate</a>
+					<a href="tel:918-344-0813" class="btn-primary text-white text-decoration-none">Call (918) 344-0813</a>
+					<a href="/contact" class="border-2 border-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-dark transition duration-300 text-decoration-none">Get Free Estimate</a>
 				</div>
 			</div>
 		</section>
 
 		<!-- Footer -->
-		<footer class="bg-green-900 text-white py-8">
+		<footer class="bg-dark text-white py-8">
 			<div class="container mx-auto px-4">
 				<div class="grid md:grid-cols-3 gap-8">
 					<div>
 						<h3 class="text-xl font-semibold mb-4">Ironwood Tree Co</h3>
-						<p class="text-green-200">Professional tree care services you can trust. Licensed, insured, and committed to excellence.</p>
+						<p class="text-gray-300">Professional tree care services you can trust. Licensed, insured, and committed to excellence.</p>
 					</div>
 					<div>
 						<h3 class="text-xl font-semibold mb-4">Quick Links</h3>
-						<ul class="space-y-2 text-green-200">
+						<ul class="space-y-2 text-gray-300">
 							<li><a href="/" class="hover:text-white">Home</a></li>
 							<li><a href="/services" class="hover:text-white">Services</a></li>
 							<li><a href="/about" class="hover:text-white">About</a></li>
@@ -265,14 +343,14 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 					</div>
 					<div>
 						<h3 class="text-xl font-semibold mb-4">Contact Info</h3>
-						<div class="space-y-2 text-green-200">
+						<div class="space-y-2 text-gray-300">
 							<p>📞 (918) 344-0813</p>
 							<p>✉️ ironwoodtreeco@gmail.com</p>
 							<p>📍 Serving Tulsa & Surrounding Areas</p>
 						</div>
 					</div>
 				</div>
-				<div class="border-t border-green-700 mt-8 pt-8 text-center text-green-200">
+				<div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-300">
 					<p>&copy; 2024 Ironwood Tree Co. All rights reserved.</p>
 				</div>
 			</div>

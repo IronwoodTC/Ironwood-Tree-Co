@@ -21,7 +21,12 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 		
 		<!-- Performance Hints -->
-		<meta name="theme-color" content="#16a34a">
+		<meta name="theme-color" content="#0d6efd">
+		
+		<!-- Google Fonts -->
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 		<title>About Ironwood Tree Co - Tulsa Tree Care Experts Since 2009</title>
 		<meta name="description" content="Ironwood Tree Co - experienced tree care professionals serving Tulsa, Broken Arrow & Oklahoma areas for 15+ years. Licensed, insured & locally owned.">
 		
@@ -33,37 +38,110 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 			gtag('js', new Date());
 			gtag('config', 'G-PLACEHOLDER');
 		</script>
+		
+		<!-- Custom Styles Matching United Home Services -->
+		<style>
+			* {
+				font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+			}
+			
+			.btn-primary {
+				background: linear-gradient(135deg, #0d6efd 0%, #0654c4 100%);
+				border: none;
+				border-radius: 8px;
+				padding: 14px 32px;
+				font-weight: 600;
+				font-size: 16px;
+				transition: all 0.3s ease;
+				box-shadow: 0 4px 15px rgba(13, 110, 253, 0.3);
+			}
+			
+			.btn-primary:hover {
+				transform: translateY(-2px);
+				box-shadow: 0 8px 25px rgba(13, 110, 253, 0.4);
+			}
+			
+			.btn-outline {
+				border: 2px solid #0d6efd;
+				background: transparent;
+				color: #0d6efd;
+				border-radius: 8px;
+				padding: 12px 30px;
+				font-weight: 600;
+				transition: all 0.3s ease;
+			}
+			
+			.btn-outline:hover {
+				background: #0d6efd;
+				color: white;
+				transform: translateY(-1px);
+			}
+			
+			.service-card {
+				background: white;
+				border-radius: 16px;
+				padding: 32px;
+				box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+				transition: all 0.3s ease;
+				border: 1px solid #f1f5f9;
+			}
+			
+			.service-card:hover {
+				transform: translateY(-8px);
+				box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+			}
+			
+			.section-padding {
+				padding: 80px 0;
+			}
+			
+			.text-primary-blue {
+				color: #0d6efd;
+			}
+			
+			.text-dark {
+				color: #1e293b;
+			}
+			
+			.bg-light-blue {
+				background: linear-gradient(135deg, #f8faff 0%, #e3f2fd 100%);
+			}
+		</style>
 	</head>
-	<body class="bg-green-50">
+	<body class="bg-gray-50">
 		<!-- Header -->
-		<header class="bg-green-800 text-white shadow-lg">
+		<header class="bg-white shadow-sm border-b border-gray-100">
 			<nav class="container mx-auto px-4 py-4">
 				<div class="flex justify-between items-center">
 					<div class="flex items-center space-x-3">
-						<img src="/logo.svg" alt="Ironwood Tree Co Logo" class="h-10 w-auto">
-						<span class="text-2xl font-bold">Ironwood Tree Co</span>
+						<img src="/logo.svg" alt="Ironwood Tree Co Logo" class="h-12 w-auto">
+						<span class="text-2xl font-bold text-dark">Ironwood Tree Co</span>
 					</div>
-					<div class="hidden md:flex space-x-6">
-						<a href="/" class="hover:text-green-200">Home</a>
-						<a href="/services" class="hover:text-green-200">Services</a>
-						<a href="/about" class="text-green-200 font-semibold">About</a>
-						<a href="/testimonials" class="hover:text-green-200">Testimonials</a>
-						<a href="/contact" class="hover:text-green-200">Contact</a>
-						<a href="tel:918-344-0813" class="bg-yellow-500 text-green-900 px-4 py-2 rounded-lg font-semibold hover:bg-yellow-400 transition duration-300">Call Now</a>
+					<div class="hidden lg:flex items-center space-x-8">
+						<a href="/" class="text-gray-700 hover:text-primary-blue font-medium transition-colors">Home</a>
+						<a href="/services" class="text-gray-700 hover:text-primary-blue font-medium transition-colors">Services</a>
+						<a href="/about" class="text-primary-blue font-semibold transition-colors">About</a>
+						<a href="/testimonials" class="text-gray-700 hover:text-primary-blue font-medium transition-colors">Reviews</a>
+						<a href="/contact" class="text-gray-700 hover:text-primary-blue font-medium transition-colors">Contact</a>
+						<a href="tel:918-344-0813" class="btn-primary text-white text-decoration-none ml-4">Call (918) 344-0813</a>
 					</div>
-					<div class="md:hidden">
-						<button id="mobile-menu-button" class="text-white text-2xl">☰</button>
+					<div class="lg:hidden">
+						<button id="mobile-menu-button" class="text-gray-700 text-2xl p-2">
+							<svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+							</svg>
+						</button>
 					</div>
 				</div>
 				<!-- Mobile Menu -->
-				<div id="mobile-menu" class="hidden md:hidden mt-4 pb-4">
-					<div class="flex flex-col space-y-3">
-						<a href="/" class="hover:text-green-200">Home</a>
-						<a href="/services" class="hover:text-green-200">Services</a>
-						<a href="/about" class="text-green-200 font-semibold">About</a>
-						<a href="/testimonials" class="hover:text-green-200">Testimonials</a>
-						<a href="/contact" class="hover:text-green-200">Contact</a>
-						<a href="tel:918-344-0813" class="bg-yellow-500 text-green-900 px-4 py-2 rounded-lg font-semibold hover:bg-yellow-400 transition duration-300 text-center w-fit">Call (918) 344-0813</a>
+				<div id="mobile-menu" class="hidden lg:hidden mt-4 pb-4 border-t border-gray-100 pt-4">
+					<div class="flex flex-col space-y-4">
+						<a href="/" class="text-gray-700 hover:text-primary-blue font-medium py-2">Home</a>
+						<a href="/services" class="text-gray-700 hover:text-primary-blue font-medium py-2">Services</a>
+						<a href="/about" class="text-primary-blue font-semibold py-2">About</a>
+						<a href="/testimonials" class="text-gray-700 hover:text-primary-blue font-medium py-2">Reviews</a>
+						<a href="/contact" class="text-gray-700 hover:text-primary-blue font-medium py-2">Contact</a>
+						<a href="tel:918-344-0813" class="btn-primary text-white text-center mt-4 inline-block text-decoration-none">Call (918) 344-0813</a>
 					</div>
 				</div>
 			</nav>
@@ -83,20 +161,20 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		</script>
 
 		<!-- Page Header -->
-		<section class="bg-green-700 text-white py-16">
+		<section class="bg-light-blue section-padding">
 			<div class="container mx-auto px-4 text-center">
-				<h1 class="text-4xl font-bold mb-4">About Ironwood Tree Co</h1>
-				<p class="text-xl max-w-2xl mx-auto">Your trusted Tulsa tree care professionals with over 15 years of experience</p>
+				<h1 class="text-5xl font-bold mb-6 text-dark">About <span class="text-primary-blue">Ironwood Tree Co</span></h1>
+				<p class="text-xl max-w-2xl mx-auto text-gray-600">Your trusted Tulsa tree care professionals with over 15 years of experience</p>
 			</div>
 		</section>
 
 		<!-- Company Story -->
-		<section class="py-16 bg-white">
+		<section class="section-padding bg-white">
 			<div class="container mx-auto px-4">
 				<div class="max-w-4xl mx-auto">
 					<div class="grid md:grid-cols-2 gap-12 items-center">
 						<div>
-							<h2 class="text-3xl font-bold text-green-800 mb-6">Our Story</h2>
+							<h2 class="text-3xl font-bold text-dark mb-6">Our <span class="text-primary-blue">Story</span></h2>
 							<p class="text-gray-600 mb-4">
 								Founded in 2009, Ironwood Tree Co began as a small family business with a simple mission: to provide safe, reliable, and professional tree care services to the Tulsa community and surrounding Oklahoma areas.
 							</p>
@@ -106,13 +184,13 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 							<p class="text-gray-600 mb-6">
 								Today, we're proud to serve hundreds of satisfied customers across the region, from homeowners to commercial property managers, always delivering the quality service they deserve.
 							</p>
-							<a href="tel:918-344-0813" class="bg-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-700 transition duration-300 inline-block">Call (918) 344-0813</a>
+							<a href="tel:918-344-0813" class="btn-primary text-white text-decoration-none">Call (918) 344-0813</a>
 						</div>
 						<div class="text-center">
 							<img src="/images/0E3A4551.webp" alt="Ironwood Tree Co crane and bucket truck equipment working together on large tree removal project in residential area" class="w-full rounded-lg shadow-lg mb-4" loading="lazy">
-							<div class="bg-green-100 p-6 rounded-lg">
-								<h3 class="text-2xl font-bold text-green-800 mb-2">15+ Years</h3>
-								<p class="text-green-600">of Professional Tree Care</p>
+							<div class="bg-light-blue p-6 rounded-lg">
+								<h3 class="text-2xl font-bold text-dark mb-2">15+ Years</h3>
+								<p class="text-primary-blue">of Professional Tree Care</p>
 							</div>
 						</div>
 					</div>
@@ -121,10 +199,10 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		</section>
 
 		<!-- Local Roots & Community Connection -->
-		<section class="py-16 bg-gray-50">
+		<section class="section-padding bg-light-blue">
 			<div class="container mx-auto px-4">
 				<div class="max-w-6xl mx-auto">
-					<h2 class="text-3xl font-bold text-center text-green-800 mb-12">Deep Roots in Northeast Oklahoma</h2>
+					<h2 class="text-3xl font-bold text-center text-dark mb-12">Deep Roots in <span class="text-primary-blue">Northeast Oklahoma</span></h2>
 					
 					<div class="prose prose-lg max-w-none mb-12">
 						<p class="text-gray-700 mb-6">
@@ -135,7 +213,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 							Over the past 15 years, we've had the privilege of working throughout the region, from the historic neighborhoods of downtown Tulsa to the lakefront properties around Grand Lake O' the Cherokees. Each project has deepened our understanding of the specific challenges and opportunities present in different areas of northeast Oklahoma. Whether dealing with the red clay soils common throughout Tulsa County, the sandy soils near area lakes, or the unique microclimates created by elevation changes and water bodies, we've developed expertise that can only come from hands-on experience in our local environment.
 						</p>
 
-						<h3 class="text-2xl font-semibold text-green-700 mb-6">Understanding Our Regional Climate</h3>
+						<h3 class="text-2xl font-semibold text-primary-blue mb-6">Understanding Our Regional Climate</h3>
 						<p class="text-gray-700 mb-6">
 							Northeast Oklahoma's climate presents both opportunities and challenges for tree care. Our region experiences a humid subtropical climate with hot summers, mild winters, and significant seasonal variation in precipitation. This climate supports a diverse range of tree species but also creates unique stresses that trees in other regions might not face.
 						</p>
@@ -155,7 +233,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 					<div class="grid md:grid-cols-2 gap-12 mb-12">
 						<div>
-							<h3 class="text-2xl font-semibold text-green-700 mb-4">Community Involvement</h3>
+							<h3 class="text-2xl font-semibold text-primary-blue mb-4">Community Involvement</h3>
 							<p class="text-gray-700 mb-4">
 								Being a locally-owned business means we're not just service providers - we're neighbors, community members, and stakeholders in the long-term health and beauty of our region. Our team members live in the communities we serve, from Tulsa's urban neighborhoods to the rural areas around Grand Lake. We see the results of our work every day as we drive through neighborhoods, visit local businesses, and enjoy the natural areas that make northeast Oklahoma such a wonderful place to live.
 							</p>
@@ -167,7 +245,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 							</p>
 						</div>
 						<div>
-							<h3 class="text-2xl font-semibold text-green-700 mb-4">Local Expertise Development</h3>
+							<h3 class="text-2xl font-semibold text-primary-blue mb-4">Local Expertise Development</h3>
 							<p class="text-gray-700 mb-4">
 								Our expertise has been developed through years of hands-on experience working with the specific tree species, soil conditions, and weather patterns common to northeast Oklahoma. We've learned to identify the early signs of oak wilt, a serious disease that affects the oak species common throughout our region. We understand the growth patterns and pruning requirements of eastern red cedars, which grow prolifically in our area but can become problematic if not properly managed.
 							</p>
@@ -180,10 +258,10 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 						</div>
 					</div>
 
-					<h3 class="text-2xl font-semibold text-green-700 mb-6">Regional Specializations</h3>
+					<h3 class="text-2xl font-semibold text-primary-blue mb-6">Regional Specializations</h3>
 					<div class="grid lg:grid-cols-3 gap-8 mb-12">
 						<div class="bg-white p-6 rounded-lg shadow-md">
-							<h4 class="text-xl font-semibold text-green-700 mb-3">Urban Tulsa Expertise</h4>
+							<h4 class="text-xl font-semibold text-primary-blue mb-3">Urban Tulsa Expertise</h4>
 							<p class="text-gray-600 mb-3">Working in Tulsa's established neighborhoods has taught us to navigate:</p>
 							<ul class="text-gray-600 space-y-2">
 								<li>• Mature street tree populations requiring careful maintenance</li>
@@ -194,7 +272,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 							</ul>
 						</div>
 						<div class="bg-white p-6 rounded-lg shadow-md">
-							<h4 class="text-xl font-semibold text-green-700 mb-3">Suburban Community Focus</h4>
+							<h4 class="text-xl font-semibold text-primary-blue mb-3">Suburban Community Focus</h4>
 							<p class="text-gray-600 mb-3">Our experience in communities like Broken Arrow, Jenks, and Bixby includes:</p>
 							<ul class="text-gray-600 space-y-2">
 								<li>• New development tree establishment and protection</li>
@@ -205,7 +283,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 							</ul>
 						</div>
 						<div class="bg-white p-6 rounded-lg shadow-md">
-							<h4 class="text-xl font-semibold text-green-700 mb-3">Rural & Lakefront Services</h4>
+							<h4 class="text-xl font-semibold text-primary-blue mb-3">Rural & Lakefront Services</h4>
 							<p class="text-gray-600 mb-3">Our regional reach extends to rural properties and lakefront areas:</p>
 							<ul class="text-gray-600 space-y-2">
 								<li>• Large property and acreage management</li>
@@ -221,26 +299,26 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		</section>
 
 		<!-- Team Section -->
-		<section class="py-16 bg-green-50">
+		<section class="section-padding bg-white">
 			<div class="container mx-auto px-4">
-				<h2 class="text-3xl font-bold text-center text-green-800 mb-12">Meet Our Team</h2>
+				<h2 class="text-3xl font-bold text-center text-dark mb-12">Meet Our <span class="text-primary-blue">Team</span></h2>
 				<div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-					<div class="text-center bg-white p-6 rounded-lg shadow-md">
-						<div class="w-24 h-24 bg-green-200 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl">👨‍💼</div>
-						<h3 class="text-xl font-semibold text-green-800 mb-2">Mike Johnson</h3>
-						<p class="text-green-600 font-medium mb-3">Founder & Lead Arborist</p>
+					<div class="text-center bg-light-blue p-6 rounded-lg shadow-md">
+						<div class="w-24 h-24 bg-blue-100 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl">👨‍💼</div>
+						<h3 class="text-xl font-semibold text-dark mb-2">Mike Johnson</h3>
+						<p class="text-primary-blue font-medium mb-3">Founder & Lead Arborist</p>
 						<p class="text-gray-600 text-sm">Certified Arborist with 20+ years experience. ISA certified and passionate about tree health and safety.</p>
 					</div>
-					<div class="text-center bg-white p-6 rounded-lg shadow-md">
-						<div class="w-24 h-24 bg-green-200 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl">👨‍🔧</div>
-						<h3 class="text-xl font-semibold text-green-800 mb-2">David Rodriguez</h3>
-						<p class="text-green-600 font-medium mb-3">Operations Manager</p>
+					<div class="text-center bg-light-blue p-6 rounded-lg shadow-md">
+						<div class="w-24 h-24 bg-blue-100 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl">👨‍🔧</div>
+						<h3 class="text-xl font-semibold text-dark mb-2">David Rodriguez</h3>
+						<p class="text-primary-blue font-medium mb-3">Operations Manager</p>
 						<p class="text-gray-600 text-sm">15 years in tree services with expertise in safe tree removal and emergency response operations.</p>
 					</div>
-					<div class="text-center bg-white p-6 rounded-lg shadow-md">
-						<div class="w-24 h-24 bg-green-200 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl">👩‍💼</div>
-						<h3 class="text-xl font-semibold text-green-800 mb-2">Sarah Chen</h3>
-						<p class="text-green-600 font-medium mb-3">Customer Service Manager</p>
+					<div class="text-center bg-light-blue p-6 rounded-lg shadow-md">
+						<div class="w-24 h-24 bg-blue-100 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl">👩‍💼</div>
+						<h3 class="text-xl font-semibold text-dark mb-2">Sarah Chen</h3>
+						<p class="text-primary-blue font-medium mb-3">Customer Service Manager</p>
 						<p class="text-gray-600 text-sm">Ensures every customer receives exceptional service from initial consultation to project completion.</p>
 					</div>
 				</div>
@@ -248,29 +326,29 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		</section>
 
 		<!-- Our Values -->
-		<section class="py-16 bg-white">
+		<section class="section-padding bg-light-blue">
 			<div class="container mx-auto px-4">
 				<div class="max-w-4xl mx-auto text-center">
-					<h2 class="text-3xl font-bold text-green-800 mb-12">Our Values</h2>
+					<h2 class="text-3xl font-bold text-dark mb-12">Our <span class="text-primary-blue">Values</span></h2>
 					<div class="grid md:grid-cols-2 gap-8">
 						<div class="p-6">
 							<div class="text-4xl mb-4">🛡️</div>
-							<h3 class="text-xl font-semibold text-green-700 mb-3">Safety First</h3>
+							<h3 class="text-xl font-semibold text-primary-blue mb-3">Safety First</h3>
 							<p class="text-gray-600">Safety is our top priority in every job we undertake. We use proper equipment, follow industry standards, and maintain comprehensive insurance coverage.</p>
 						</div>
 						<div class="p-6">
 							<div class="text-4xl mb-4">🌱</div>
-							<h3 class="text-xl font-semibold text-green-700 mb-3">Environmental Care</h3>
+							<h3 class="text-xl font-semibold text-primary-blue mb-3">Environmental Care</h3>
 							<p class="text-gray-600">We're committed to preserving and protecting trees whenever possible, and practicing environmentally responsible disposal methods.</p>
 						</div>
 						<div class="p-6">
 							<div class="text-4xl mb-4">⭐</div>
-							<h3 class="text-xl font-semibold text-green-700 mb-3">Quality Service</h3>
+							<h3 class="text-xl font-semibold text-primary-blue mb-3">Quality Service</h3>
 							<p class="text-gray-600">We take pride in our workmanship and stand behind every job. Our goal is to exceed your expectations every time.</p>
 						</div>
 						<div class="p-6">
 							<div class="text-4xl mb-4">🤝</div>
-							<h3 class="text-xl font-semibold text-green-700 mb-3">Honest Communication</h3>
+							<h3 class="text-xl font-semibold text-primary-blue mb-3">Honest Communication</h3>
 							<p class="text-gray-600">We believe in transparent pricing, clear communication, and building lasting relationships with our customers.</p>
 						</div>
 					</div>
@@ -279,29 +357,29 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		</section>
 
 		<!-- Credentials Section -->
-		<section class="py-16 bg-green-100">
+		<section class="section-padding bg-white">
 			<div class="container mx-auto px-4">
 				<div class="max-w-4xl mx-auto">
-					<h2 class="text-3xl font-bold text-center text-green-800 mb-12">Our Credentials</h2>
+					<h2 class="text-3xl font-bold text-center text-dark mb-12">Our <span class="text-primary-blue">Credentials</span></h2>
 					<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-						<div class="text-center bg-white p-6 rounded-lg shadow-md">
+						<div class="text-center bg-light-blue p-6 rounded-lg shadow-md">
 							<div class="text-3xl mb-3">📜</div>
-							<h3 class="font-semibold text-green-700 mb-2">Licensed</h3>
+							<h3 class="font-semibold text-primary-blue mb-2">Licensed</h3>
 							<p class="text-gray-600 text-sm">State licensed tree care professionals</p>
 						</div>
-						<div class="text-center bg-white p-6 rounded-lg shadow-md">
+						<div class="text-center bg-light-blue p-6 rounded-lg shadow-md">
 							<div class="text-3xl mb-3">🛡️</div>
-							<h3 class="font-semibold text-green-700 mb-2">Insured</h3>
+							<h3 class="font-semibold text-primary-blue mb-2">Insured</h3>
 							<p class="text-gray-600 text-sm">Comprehensive liability and workers' compensation</p>
 						</div>
-						<div class="text-center bg-white p-6 rounded-lg shadow-md">
+						<div class="text-center bg-light-blue p-6 rounded-lg shadow-md">
 							<div class="text-3xl mb-3">🌳</div>
-							<h3 class="font-semibold text-green-700 mb-2">ISA Certified</h3>
+							<h3 class="font-semibold text-primary-blue mb-2">ISA Certified</h3>
 							<p class="text-gray-600 text-sm">International Society of Arboriculture certified</p>
 						</div>
-						<div class="text-center bg-white p-6 rounded-lg shadow-md">
+						<div class="text-center bg-light-blue p-6 rounded-lg shadow-md">
 							<div class="text-3xl mb-3">⚡</div>
-							<h3 class="font-semibold text-green-700 mb-2">Emergency Ready</h3>
+							<h3 class="font-semibold text-primary-blue mb-2">Emergency Ready</h3>
 							<p class="text-gray-600 text-sm">24/7 emergency response capability</p>
 						</div>
 					</div>
@@ -310,26 +388,26 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		</section>
 
 		<!-- Statistics -->
-		<section class="py-16 bg-green-800 text-white">
+		<section class="section-padding bg-light-blue">
 			<div class="container mx-auto px-4">
 				<div class="max-w-4xl mx-auto">
-					<h2 class="text-3xl font-bold text-center mb-12">By the Numbers</h2>
+					<h2 class="text-3xl font-bold text-center mb-12 text-dark">By the <span class="text-primary-blue">Numbers</span></h2>
 					<div class="grid md:grid-cols-4 gap-8 text-center">
 						<div>
-							<div class="text-4xl font-bold mb-2">500+</div>
-							<p class="text-green-200">Happy Customers</p>
+							<div class="text-4xl font-bold mb-2 text-primary-blue">500+</div>
+							<p class="text-gray-600">Happy Customers</p>
 						</div>
 						<div>
-							<div class="text-4xl font-bold mb-2">2000+</div>
-							<p class="text-green-200">Trees Serviced</p>
+							<div class="text-4xl font-bold mb-2 text-primary-blue">2000+</div>
+							<p class="text-gray-600">Trees Serviced</p>
 						</div>
 						<div>
-							<div class="text-4xl font-bold mb-2">15+</div>
-							<p class="text-green-200">Years Experience</p>
+							<div class="text-4xl font-bold mb-2 text-primary-blue">15+</div>
+							<p class="text-gray-600">Years Experience</p>
 						</div>
 						<div>
-							<div class="text-4xl font-bold mb-2">24/7</div>
-							<p class="text-green-200">Emergency Service</p>
+							<div class="text-4xl font-bold mb-2 text-primary-blue">24/7</div>
+							<p class="text-gray-600">Emergency Service</p>
 						</div>
 					</div>
 				</div>
@@ -337,28 +415,28 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		</section>
 
 		<!-- Call to Action -->
-		<section class="py-16 bg-white">
+		<section class="section-padding bg-white">
 			<div class="container mx-auto px-4 text-center">
-				<h2 class="text-3xl font-bold text-green-800 mb-4">Ready to Work With Us?</h2>
-				<p class="text-xl text-gray-600 mb-8">Experience the TreePro difference for yourself. Contact us today for a free consultation.</p>
+				<h2 class="text-3xl font-bold text-dark mb-4">Ready to Work With Us?</h2>
+				<p class="text-xl text-gray-600 mb-8">Experience the Ironwood Tree Co difference for yourself. Contact us today for a free consultation.</p>
 				<div class="space-x-4">
-					<a href="/contact" class="bg-green-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-green-700 transition duration-300">Get Free Estimate</a>
-					<a href="tel:918-344-0813" class="border-2 border-green-600 text-green-600 px-8 py-3 rounded-lg font-semibold hover:bg-green-600 hover:text-white transition duration-300">(918) 344-0813</a>
+					<a href="/contact" class="btn-primary text-white text-decoration-none">Get Free Estimate</a>
+					<a href="tel:918-344-0813" class="btn-outline text-decoration-none">(918) 344-0813</a>
 				</div>
 			</div>
 		</section>
 
 		<!-- Footer -->
-		<footer class="bg-green-900 text-white py-8">
+		<footer class="bg-dark text-white py-8">
 			<div class="container mx-auto px-4">
 				<div class="grid md:grid-cols-3 gap-8">
 					<div>
 						<h3 class="text-xl font-semibold mb-4">Ironwood Tree Co</h3>
-						<p class="text-green-200">Professional tree care services you can trust. Licensed, insured, and committed to excellence.</p>
+						<p class="text-gray-300">Professional tree care services you can trust. Licensed, insured, and committed to excellence.</p>
 					</div>
 					<div>
 						<h3 class="text-xl font-semibold mb-4">Quick Links</h3>
-						<ul class="space-y-2 text-green-200">
+						<ul class="space-y-2 text-gray-300">
 							<li><a href="/" class="hover:text-white">Home</a></li>
 							<li><a href="/services" class="hover:text-white">Services</a></li>
 							<li><a href="/about" class="hover:text-white">About</a></li>
@@ -368,14 +446,14 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 					</div>
 					<div>
 						<h3 class="text-xl font-semibold mb-4">Contact Info</h3>
-						<div class="space-y-2 text-green-200">
+						<div class="space-y-2 text-gray-300">
 							<p>📞 (918) 555-TREE</p>
 							<p>✉️ ironwoodtreeco@gmail.com</p>
 							<p>📍 Tulsa, Oklahoma</p>
 						</div>
 					</div>
 				</div>
-				<div class="border-t border-green-700 mt-8 pt-8 text-center text-green-200">
+				<div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-300">
 					<p>&copy; 2024 Ironwood Tree Co. All rights reserved.</p>
 				</div>
 			</div>

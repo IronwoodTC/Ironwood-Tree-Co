@@ -21,7 +21,12 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 		
 		<!-- Performance Hints -->
-		<meta name="theme-color" content="#16a34a">
+		<meta name="theme-color" content="#0d6efd">
+		
+		<!-- Google Fonts -->
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 		<title>Tree Services Tulsa - Tree Removal, Pruning & Care | Ironwood Tree Co</title>
 		<meta name="description" content="Complete tree services in Tulsa, OK: removal, pruning, trimming, stump grinding & emergency care. Professional arborists serving Tulsa & Broken Arrow.">
 		
@@ -33,37 +38,110 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 			gtag('js', new Date());
 			gtag('config', 'G-PLACEHOLDER');
 		</script>
+		
+		<!-- Custom Styles Matching United Home Services -->
+		<style>
+			* {
+				font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+			}
+			
+			.btn-primary {
+				background: linear-gradient(135deg, #0d6efd 0%, #0654c4 100%);
+				border: none;
+				border-radius: 8px;
+				padding: 14px 32px;
+				font-weight: 600;
+				font-size: 16px;
+				transition: all 0.3s ease;
+				box-shadow: 0 4px 15px rgba(13, 110, 253, 0.3);
+			}
+			
+			.btn-primary:hover {
+				transform: translateY(-2px);
+				box-shadow: 0 8px 25px rgba(13, 110, 253, 0.4);
+			}
+			
+			.btn-outline {
+				border: 2px solid #0d6efd;
+				background: transparent;
+				color: #0d6efd;
+				border-radius: 8px;
+				padding: 12px 30px;
+				font-weight: 600;
+				transition: all 0.3s ease;
+			}
+			
+			.btn-outline:hover {
+				background: #0d6efd;
+				color: white;
+				transform: translateY(-1px);
+			}
+			
+			.service-card {
+				background: white;
+				border-radius: 16px;
+				padding: 32px;
+				box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+				transition: all 0.3s ease;
+				border: 1px solid #f1f5f9;
+			}
+			
+			.service-card:hover {
+				transform: translateY(-8px);
+				box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+			}
+			
+			.section-padding {
+				padding: 80px 0;
+			}
+			
+			.text-primary-blue {
+				color: #0d6efd;
+			}
+			
+			.text-dark {
+				color: #1e293b;
+			}
+			
+			.bg-light-blue {
+				background: linear-gradient(135deg, #f8faff 0%, #e3f2fd 100%);
+			}
+		</style>
 	</head>
-	<body class="bg-green-50">
+	<body class="bg-gray-50">
 		<!-- Header -->
-		<header class="bg-green-800 text-white shadow-lg">
+		<header class="bg-white shadow-sm border-b border-gray-100">
 			<nav class="container mx-auto px-4 py-4">
 				<div class="flex justify-between items-center">
 					<div class="flex items-center space-x-3">
-						<img src="/logo.svg" alt="Ironwood Tree Co Logo" class="h-10 w-auto">
-						<span class="text-2xl font-bold">Ironwood Tree Co</span>
+						<img src="/logo.svg" alt="Ironwood Tree Co Logo" class="h-12 w-auto">
+						<span class="text-2xl font-bold text-dark">Ironwood Tree Co</span>
 					</div>
-					<div class="hidden md:flex space-x-6">
-						<a href="/" class="hover:text-green-200">Home</a>
-						<a href="/services" class="text-green-200 font-semibold">Services</a>
-						<a href="/about" class="hover:text-green-200">About</a>
-						<a href="/testimonials" class="hover:text-green-200">Testimonials</a>
-						<a href="/contact" class="hover:text-green-200">Contact</a>
-						<a href="tel:918-344-0813" class="bg-yellow-500 text-green-900 px-4 py-2 rounded-lg font-semibold hover:bg-yellow-400 transition duration-300">Call Now</a>
+					<div class="hidden lg:flex items-center space-x-8">
+						<a href="/" class="text-gray-700 hover:text-primary-blue font-medium transition-colors">Home</a>
+						<a href="/services" class="text-primary-blue font-semibold transition-colors">Services</a>
+						<a href="/about" class="text-gray-700 hover:text-primary-blue font-medium transition-colors">About</a>
+						<a href="/testimonials" class="text-gray-700 hover:text-primary-blue font-medium transition-colors">Reviews</a>
+						<a href="/contact" class="text-gray-700 hover:text-primary-blue font-medium transition-colors">Contact</a>
+						<a href="tel:918-344-0813" class="btn-primary text-white text-decoration-none ml-4">Call (918) 344-0813</a>
 					</div>
-					<div class="md:hidden">
-						<button id="mobile-menu-button" class="text-white text-2xl">☰</button>
+					<div class="lg:hidden">
+						<button id="mobile-menu-button" class="text-gray-700 text-2xl p-2">
+							<svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+							</svg>
+						</button>
 					</div>
 				</div>
 				<!-- Mobile Menu -->
-				<div id="mobile-menu" class="hidden md:hidden mt-4 pb-4">
-					<div class="flex flex-col space-y-3">
-						<a href="/" class="hover:text-green-200">Home</a>
-						<a href="/services" class="text-green-200 font-semibold">Services</a>
-						<a href="/about" class="hover:text-green-200">About</a>
-						<a href="/testimonials" class="hover:text-green-200">Testimonials</a>
-						<a href="/contact" class="hover:text-green-200">Contact</a>
-						<a href="tel:918-344-0813" class="bg-yellow-500 text-green-900 px-4 py-2 rounded-lg font-semibold hover:bg-yellow-400 transition duration-300 text-center w-fit">Call (918) 344-0813</a>
+				<div id="mobile-menu" class="hidden lg:hidden mt-4 pb-4 border-t border-gray-100 pt-4">
+					<div class="flex flex-col space-y-4">
+						<a href="/" class="text-gray-700 hover:text-primary-blue font-medium py-2">Home</a>
+						<a href="/services" class="text-primary-blue font-semibold py-2">Services</a>
+						<a href="/about" class="text-gray-700 hover:text-primary-blue font-medium py-2">About</a>
+						<a href="/testimonials" class="text-gray-700 hover:text-primary-blue font-medium py-2">Reviews</a>
+						<a href="/contact" class="text-gray-700 hover:text-primary-blue font-medium py-2">Contact</a>
+						<a href="tel:918-344-0813" class="btn-primary text-white text-center mt-4 inline-block text-decoration-none">Call (918) 344-0813</a>
 					</div>
 				</div>
 			</nav>
@@ -83,26 +161,26 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		</script>
 
 		<!-- Page Header -->
-		<section class="relative bg-green-700 text-white py-16 overflow-hidden">
+		<section class="relative bg-light-blue section-padding overflow-hidden">
 			<div class="absolute inset-0 bg-black bg-opacity-50"></div>
 			<div class="absolute inset-0">
 				<img src="/images/0E3A4384.webp" alt="Ironwood Tree Co professional team posing with bucket truck equipment showing company phone 918-344-0813" class="w-full h-full object-cover" loading="lazy">
 			</div>
 			<div class="relative z-10 container mx-auto px-4 text-center">
-				<h1 class="text-4xl font-bold mb-4 text-white drop-shadow-lg">Tree Services in Tulsa, Oklahoma</h1>
-				<p class="text-xl max-w-2xl mx-auto text-white drop-shadow">Comprehensive tree care solutions for residential and commercial properties throughout Tulsa, Broken Arrow, and surrounding Oklahoma areas</p>
+				<h1 class="text-5xl font-bold mb-6 text-dark drop-shadow-lg">Tree Services in <span class="text-primary-blue">Tulsa, Oklahoma</span></h1>
+				<p class="text-xl max-w-2xl mx-auto text-gray-600 drop-shadow">Comprehensive tree care solutions for residential and commercial properties throughout Tulsa, Broken Arrow, and surrounding Oklahoma areas</p>
 			</div>
 		</section>
 
 		<!-- Services Grid -->
-		<section class="py-16 bg-white">
+		<section class="section-padding bg-white">
 			<div class="container mx-auto px-4">
 				<div class="grid lg:grid-cols-2 gap-12">
 					<!-- Tree Removal -->
-					<div class="bg-white rounded-lg shadow-lg p-8 border-l-4 border-green-600">
+					<div class="service-card border-l-4 border-primary-blue">
 						<div class="flex items-center mb-4">
 							<div class="text-4xl mr-4">🪚</div>
-							<h2 class="text-2xl font-bold text-green-800">Tree Removal</h2>
+							<h2 class="text-2xl font-bold text-dark">Tree Removal</h2>
 						</div>
 						<p class="text-gray-600 mb-4">Safe and efficient removal of hazardous, diseased, or unwanted trees using professional equipment and techniques.</p>
 						<ul class="list-disc list-inside text-gray-600 space-y-2 mb-6">
@@ -112,15 +190,15 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 							<li>Cleanup and debris removal</li>
 							<li>Stump grinding available</li>
 						</ul>
-						<div class="text-green-700 font-semibold mb-4">Starting at $500</div>
-						<a href="tel:918-344-0813" class="bg-green-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-green-700 transition duration-300 inline-block">Get Quote Now</a>
+						<div class="text-primary-blue font-semibold mb-4">Starting at $500</div>
+						<a href="tel:918-344-0813" class="btn-primary text-white text-decoration-none">Get Quote Now</a>
 					</div>
 
 					<!-- Tree Pruning -->
-					<div class="bg-white rounded-lg shadow-lg p-8 border-l-4 border-green-600">
+					<div class="service-card border-l-4 border-primary-blue">
 						<div class="flex items-center mb-4">
 							<div class="text-4xl mr-4">✂️</div>
-							<h2 class="text-2xl font-bold text-green-800">Tree Pruning & Trimming</h2>
+							<h2 class="text-2xl font-bold text-dark">Tree Pruning & Trimming</h2>
 						</div>
 						<p class="text-gray-600 mb-4">Expert pruning to maintain tree health, improve appearance, and ensure safety around structures.</p>
 						<ul class="list-disc list-inside text-gray-600 space-y-2 mb-6">
@@ -130,15 +208,15 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 							<li>Vista pruning</li>
 							<li>Fruit tree pruning</li>
 						</ul>
-						<div class="text-green-700 font-semibold mb-4">Starting at $200</div>
-						<a href="/contact" class="bg-green-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-green-700 transition duration-300 inline-block">Schedule Service</a>
+						<div class="text-primary-blue font-semibold mb-4">Starting at $200</div>
+						<a href="/contact" class="btn-outline text-decoration-none">Schedule Service</a>
 					</div>
 
 					<!-- Emergency Services -->
-					<div class="bg-white rounded-lg shadow-lg p-8 border-l-4 border-red-500">
+					<div class="service-card border-l-4 border-red-500">
 						<div class="flex items-center mb-4">
 							<div class="text-4xl mr-4">🚨</div>
-							<h2 class="text-2xl font-bold text-green-800">Emergency Tree Services</h2>
+							<h2 class="text-2xl font-bold text-dark">Emergency Tree Services</h2>
 						</div>
 						<p class="text-gray-600 mb-4">24/7 emergency response for storm-damaged trees, fallen trees, and hazardous situations.</p>
 						<ul class="list-disc list-inside text-gray-600 space-y-2 mb-6">
@@ -153,10 +231,10 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 					</div>
 
 					<!-- Stump Grinding -->
-					<div class="bg-white rounded-lg shadow-lg p-8 border-l-4 border-green-600">
+					<div class="service-card border-l-4 border-primary-blue">
 						<div class="flex items-center mb-4">
 							<div class="text-4xl mr-4">🪓</div>
-							<h2 class="text-2xl font-bold text-green-800">Stump Grinding & Removal</h2>
+							<h2 class="text-2xl font-bold text-dark">Stump Grinding & Removal</h2>
 						</div>
 						<p class="text-gray-600 mb-4">Complete stump removal to reclaim your landscape and prevent regrowth and pest issues.</p>
 						<ul class="list-disc list-inside text-gray-600 space-y-2 mb-6">
@@ -166,15 +244,15 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 							<li>Wood chip mulch available</li>
 							<li>Large stump specialists</li>
 						</ul>
-						<div class="text-green-700 font-semibold mb-4">Starting at $150</div>
-						<a href="/contact" class="bg-green-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-green-700 transition duration-300 inline-block">Get Estimate</a>
+						<div class="text-primary-blue font-semibold mb-4">Starting at $150</div>
+						<a href="/contact" class="btn-outline text-decoration-none">Get Estimate</a>
 					</div>
 
 					<!-- Tree Health Assessment -->
-					<div class="bg-white rounded-lg shadow-lg p-8 border-l-4 border-blue-500">
+					<div class="service-card border-l-4 border-primary-blue">
 						<div class="flex items-center mb-4">
 							<div class="text-4xl mr-4">🩺</div>
-							<h2 class="text-2xl font-bold text-green-800">Tree Health Assessment</h2>
+							<h2 class="text-2xl font-bold text-dark">Tree Health Assessment</h2>
 						</div>
 						<p class="text-gray-600 mb-4">Professional evaluation of tree health, disease diagnosis, and treatment recommendations.</p>
 						<ul class="list-disc list-inside text-gray-600 space-y-2 mb-6">
@@ -184,15 +262,15 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 							<li>Tree risk assessment</li>
 							<li>Preventive care programs</li>
 						</ul>
-						<div class="text-blue-600 font-semibold mb-4">Starting at $100</div>
-						<a href="tel:918-344-0813" class="bg-blue-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-700 transition duration-300 inline-block">Book Assessment</a>
+						<div class="text-primary-blue font-semibold mb-4">Starting at $100</div>
+						<a href="tel:918-344-0813" class="btn-primary text-white text-decoration-none">Book Assessment</a>
 					</div>
 
 					<!-- Land Clearing -->
-					<div class="bg-white rounded-lg shadow-lg p-8 border-l-4 border-green-600">
+					<div class="service-card border-l-4 border-primary-blue">
 						<div class="flex items-center mb-4">
 							<div class="text-4xl mr-4">🚜</div>
-							<h2 class="text-2xl font-bold text-green-800">Land Clearing</h2>
+							<h2 class="text-2xl font-bold text-dark">Land Clearing</h2>
 						</div>
 						<p class="text-gray-600 mb-4">Complete land clearing services for construction, development, or landscape renovation projects.</p>
 						<ul class="list-disc list-inside text-gray-600 space-y-2 mb-6">
@@ -202,32 +280,32 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 							<li>Grading and leveling</li>
 							<li>Debris hauling and disposal</li>
 						</ul>
-						<div class="text-green-700 font-semibold mb-4">Quote on request</div>
-						<a href="/contact" class="bg-green-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-green-700 transition duration-300 inline-block">Request Quote</a>
+						<div class="text-primary-blue font-semibold mb-4">Quote on request</div>
+						<a href="/contact" class="btn-outline text-decoration-none">Request Quote</a>
 					</div>
 				</div>
 			</div>
 		</section>
 
 		<!-- Local Service Expertise -->
-		<section class="py-16 bg-gray-50">
+		<section class="section-padding bg-light-blue">
 			<div class="container mx-auto px-4">
 				<div class="max-w-6xl mx-auto">
-					<h2 class="text-3xl font-bold text-center text-green-800 mb-12">Specialized Services for Northeast Oklahoma</h2>
+					<h2 class="text-3xl font-bold text-center text-dark mb-12">Specialized Services for <span class="text-primary-blue">Northeast Oklahoma</span></h2>
 					
 					<div class="prose prose-lg max-w-none mb-12">
 						<p class="text-gray-700 mb-6">
 							Serving the diverse landscapes of northeast Oklahoma requires specialized knowledge and equipment. From the urban canopy of Tulsa's historic neighborhoods to the lakefront properties around Grand Lake, each environment presents unique challenges and opportunities. Our team has developed expertise in handling the specific tree care needs common to our region, whether dealing with the aftermath of severe Oklahoma weather or managing the native and ornamental species that thrive in our climate.
 						</p>
 
-						<h3 class="text-2xl font-semibold text-green-700 mb-6">Climate-Specific Tree Care</h3>
+						<h3 class="text-2xl font-semibold text-primary-blue mb-6">Climate-Specific Tree Care</h3>
 						<p class="text-gray-700 mb-6">
 							Oklahoma's variable climate means our trees face unique stresses throughout the year. Spring brings the risk of severe storms and tornadoes, summer delivers periods of intense heat and sometimes drought, fall can produce early ice storms, and winter occasionally brings devastating ice accumulations. Our services are designed to help trees withstand these challenges while maintaining their health and beauty.
 						</p>
 
 						<div class="grid md:grid-cols-2 gap-8 mb-12">
 							<div class="bg-white p-6 rounded-lg shadow-md">
-								<h4 class="text-xl font-semibold text-green-700 mb-3">Storm Season Preparation</h4>
+								<h4 class="text-xl font-semibold text-primary-blue mb-3">Storm Season Preparation</h4>
 								<p class="text-gray-600 mb-3">March through June is prime storm season in Oklahoma. During this period, we focus on:</p>
 								<ul class="list-disc list-inside text-gray-600 space-y-1">
 									<li>Crown reduction to minimize wind resistance</li>
@@ -238,7 +316,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 								</ul>
 							</div>
 							<div class="bg-white p-6 rounded-lg shadow-md">
-								<h4 class="text-xl font-semibold text-green-700 mb-3">Summer Heat & Drought Management</h4>
+								<h4 class="text-xl font-semibold text-primary-blue mb-3">Summer Heat & Drought Management</h4>
 								<p class="text-gray-600 mb-3">Oklahoma summers can be brutal on trees. Our summer services include:</p>
 								<ul class="list-disc list-inside text-gray-600 space-y-1">
 									<li>Deep watering system installation and maintenance</li>
@@ -251,10 +329,10 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 						</div>
 					</div>
 
-					<h3 class="text-2xl font-semibold text-green-700 mb-6">Species-Specific Expertise</h3>
+					<h3 class="text-2xl font-semibold text-primary-blue mb-6">Species-Specific Expertise</h3>
 					<div class="grid lg:grid-cols-3 gap-6 mb-12">
 						<div class="bg-white p-6 rounded-lg shadow-md">
-							<h4 class="text-xl font-semibold text-green-700 mb-3">Native Oklahoma Trees</h4>
+							<h4 class="text-xl font-semibold text-primary-blue mb-3">Native Oklahoma Trees</h4>
 							<p class="text-gray-600 mb-3">We specialize in caring for trees native to our region:</p>
 							<ul class="text-gray-600 space-y-1">
 								<li><strong>Post Oak & Blackjack Oak:</strong> Drought-tolerant species requiring minimal intervention</li>
@@ -265,7 +343,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 							</ul>
 						</div>
 						<div class="bg-white p-6 rounded-lg shadow-md">
-							<h4 class="text-xl font-semibold text-green-700 mb-3">Popular Ornamental Species</h4>
+							<h4 class="text-xl font-semibold text-primary-blue mb-3">Popular Ornamental Species</h4>
 							<p class="text-gray-600 mb-3">Common landscape trees requiring specialized care:</p>
 							<ul class="text-gray-600 space-y-1">
 								<li><strong>Bradford Pears:</strong> Regular pruning to prevent splitting</li>
@@ -276,7 +354,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 							</ul>
 						</div>
 						<div class="bg-white p-6 rounded-lg shadow-md">
-							<h4 class="text-xl font-semibold text-green-700 mb-3">Problematic Species</h4>
+							<h4 class="text-xl font-semibold text-primary-blue mb-3">Problematic Species</h4>
 							<p class="text-gray-600 mb-3">Trees requiring extra attention in our climate:</p>
 							<ul class="text-gray-600 space-y-1">
 								<li><strong>Chinese Elms:</strong> Aggressive growth requiring frequent maintenance</li>
@@ -288,11 +366,11 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 						</div>
 					</div>
 
-					<h3 class="text-2xl font-semibold text-green-700 mb-6">Specialized Equipment for Local Conditions</h3>
-					<div class="bg-green-100 p-8 rounded-lg mb-12">
+					<h3 class="text-2xl font-semibold text-primary-blue mb-6">Specialized Equipment for Local Conditions</h3>
+					<div class="bg-white p-8 rounded-lg mb-12 shadow-lg">
 						<div class="grid md:grid-cols-2 gap-8">
 							<div>
-								<h4 class="text-xl font-semibold text-green-700 mb-3">Urban Environment Tools</h4>
+								<h4 class="text-xl font-semibold text-primary-blue mb-3">Urban Environment Tools</h4>
 								<p class="text-gray-600 mb-3">Working in established Tulsa neighborhoods requires specialized equipment:</p>
 								<ul class="list-disc list-inside text-gray-600 space-y-1">
 									<li>Compact bucket trucks for narrow residential streets</li>
@@ -303,7 +381,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 								</ul>
 							</div>
 							<div>
-								<h4 class="text-xl font-semibold text-green-700 mb-3">Rural & Lakefront Equipment</h4>
+								<h4 class="text-xl font-semibold text-primary-blue mb-3">Rural & Lakefront Equipment</h4>
 								<p class="text-gray-600 mb-3">Rural properties and lakefront areas require different approaches:</p>
 								<ul class="list-disc list-inside text-gray-600 space-y-1">
 									<li>Large capacity chippers for extensive cleanup</li>
@@ -316,7 +394,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 						</div>
 					</div>
 
-					<h3 class="text-2xl font-semibold text-green-700 mb-6">Local Regulations & Permits</h3>
+					<h3 class="text-2xl font-semibold text-primary-blue mb-6">Local Regulations & Permits</h3>
 					<div class="prose prose-lg max-w-none">
 						<p class="text-gray-700 mb-6">
 							Different municipalities throughout northeast Oklahoma have varying regulations regarding tree removal, especially for large or heritage trees. Our team stays current with local ordinances in all the communities we serve, from Tulsa's tree preservation ordinances to county regulations in rural areas. We handle all necessary permits and ensure compliance with local requirements.
@@ -334,39 +412,39 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		<section class="py-16 bg-white">
 			<div class="container mx-auto px-4">
 				<div class="max-w-6xl mx-auto">
-					<h2 class="text-3xl font-bold text-center text-green-800 mb-12">Service Area Specializations</h2>
+					<h2 class="text-3xl font-bold text-center text-dark mb-12">Service Area <span class="text-primary-blue">Specializations</span></h2>
 					
 					<div class="grid lg:grid-cols-2 gap-12">
 						<div>
-							<h3 class="text-2xl font-semibold text-green-700 mb-6">Metropolitan Tulsa</h3>
+							<h3 class="text-2xl font-semibold text-primary-blue mb-6">Metropolitan Tulsa</h3>
 							<div class="space-y-4">
-								<div class="border-l-4 border-green-500 pl-6">
-									<h4 class="font-semibold text-green-700 mb-2">Downtown & Urban Core</h4>
+								<div class="border-l-4 border-primary-blue pl-6">
+									<h4 class="font-semibold text-primary-blue mb-2">Downtown & Urban Core</h4>
 									<p class="text-gray-600">Historic districts with mature street trees, tight working spaces, and preservation considerations. Specialized equipment and techniques required for minimal disruption.</p>
 								</div>
-								<div class="border-l-4 border-green-500 pl-6">
-									<h4 class="font-semibold text-green-700 mb-2">Suburban Neighborhoods</h4>
+								<div class="border-l-4 border-primary-blue pl-6">
+									<h4 class="font-semibold text-primary-blue mb-2">Suburban Neighborhoods</h4>
 									<p class="text-gray-600">Established residential areas like Brookside, Cherry Street, and Midtown with mature canopies requiring ongoing maintenance and occasional large removals.</p>
 								</div>
-								<div class="border-l-4 border-green-500 pl-6">
-									<h4 class="font-semibold text-green-700 mb-2">New Developments</h4>
+								<div class="border-l-4 border-primary-blue pl-6">
+									<h4 class="font-semibold text-primary-blue mb-2">New Developments</h4>
 									<p class="text-gray-600">Growing areas with young trees needing establishment care, proper pruning to develop structure, and protection during construction activities.</p>
 								</div>
 							</div>
 						</div>
 						<div>
-							<h3 class="text-2xl font-semibold text-green-700 mb-6">Regional Communities</h3>
+							<h3 class="text-2xl font-semibold text-primary-blue mb-6">Regional Communities</h3>
 							<div class="space-y-4">
-								<div class="border-l-4 border-green-500 pl-6">
-									<h4 class="font-semibold text-green-700 mb-2">Lake Communities</h4>
+								<div class="border-l-4 border-primary-blue pl-6">
+									<h4 class="font-semibold text-primary-blue mb-2">Lake Communities</h4>
 									<p class="text-gray-600">Grand Lake, Keystone Lake, and other waterfront areas with unique challenges including wind exposure, soil conditions, and access limitations.</p>
 								</div>
-								<div class="border-l-4 border-green-500 pl-6">
-									<h4 class="font-semibold text-green-700 mb-2">Rural Properties</h4>
+								<div class="border-l-4 border-primary-blue pl-6">
+									<h4 class="font-semibold text-primary-blue mb-2">Rural Properties</h4>
 									<p class="text-gray-600">Large acreage properties, ranches, and rural homes with native forest management, pasture tree care, and wildlife habitat considerations.</p>
 								</div>
-								<div class="border-l-4 border-green-500 pl-6">
-									<h4 class="font-semibold text-green-700 mb-2">Small Towns</h4>
+								<div class="border-l-4 border-primary-blue pl-6">
+									<h4 class="font-semibold text-primary-blue mb-2">Small Towns</h4>
 									<p class="text-gray-600">Historic town squares, residential areas, and commercial districts in communities like Claremore, Bartlesville, and Grove with their own unique character.</p>
 								</div>
 							</div>
@@ -377,28 +455,28 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		</section>
 
 		<!-- Process Section -->
-		<section class="py-16 bg-green-100">
+		<section class="section-padding bg-light-blue">
 			<div class="container mx-auto px-4">
-				<h2 class="text-3xl font-bold text-center text-green-800 mb-12">Our Service Process</h2>
+				<h2 class="text-3xl font-bold text-center text-dark mb-12">Our Service <span class="text-primary-blue">Process</span></h2>
 				<div class="grid md:grid-cols-4 gap-8">
 					<div class="text-center">
-						<div class="bg-green-600 text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">1</div>
-						<h3 class="font-semibold text-green-700 mb-2">Free Consultation</h3>
+						<div class="bg-blue-500 text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">1</div>
+						<h3 class="font-semibold text-primary-blue mb-2">Free Consultation</h3>
 						<p class="text-gray-600">We assess your trees and discuss your needs and concerns.</p>
 					</div>
 					<div class="text-center">
-						<div class="bg-green-600 text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">2</div>
-						<h3 class="font-semibold text-green-700 mb-2">Detailed Estimate</h3>
+						<div class="bg-blue-500 text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">2</div>
+						<h3 class="font-semibold text-primary-blue mb-2">Detailed Estimate</h3>
 						<p class="text-gray-600">We provide a comprehensive written estimate for all work.</p>
 					</div>
 					<div class="text-center">
-						<div class="bg-green-600 text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">3</div>
-						<h3 class="font-semibold text-green-700 mb-2">Professional Service</h3>
+						<div class="bg-blue-500 text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">3</div>
+						<h3 class="font-semibold text-primary-blue mb-2">Professional Service</h3>
 						<p class="text-gray-600">Our certified team completes the work safely and efficiently.</p>
 					</div>
 					<div class="text-center">
-						<div class="bg-green-600 text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">4</div>
-						<h3 class="font-semibold text-green-700 mb-2">Complete Cleanup</h3>
+						<div class="bg-blue-500 text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">4</div>
+						<h3 class="font-semibold text-primary-blue mb-2">Complete Cleanup</h3>
 						<p class="text-gray-600">We clean up all debris and leave your property pristine.</p>
 					</div>
 				</div>
@@ -406,13 +484,13 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		</section>
 
 		<!-- Call to Action -->
-		<section class="py-16 bg-green-800 text-white">
+		<section class="section-padding bg-white">
 			<div class="container mx-auto px-4 text-center">
-				<h2 class="text-3xl font-bold mb-4">Need Tree Services?</h2>
-				<p class="text-xl mb-8">Get a free estimate for any of our professional tree services.</p>
+				<h2 class="text-3xl font-bold mb-4 text-dark">Need Tree Services?</h2>
+				<p class="text-xl mb-8 text-gray-600">Get a free estimate for any of our professional tree services.</p>
 				<div class="space-x-4">
-					<a href="/contact" class="bg-yellow-500 text-green-900 px-8 py-3 rounded-lg font-semibold hover:bg-yellow-400 transition duration-300">Get Free Estimate</a>
-					<a href="tel:918-344-0813" class="border-2 border-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-green-800 transition duration-300">(918) 555-TREE</a>
+					<a href="/contact" class="btn-primary text-white text-decoration-none">Get Free Estimate</a>
+					<a href="tel:918-344-0813" class="btn-outline text-decoration-none">(918) 344-0813</a>
 				</div>
 			</div>
 		</section>
