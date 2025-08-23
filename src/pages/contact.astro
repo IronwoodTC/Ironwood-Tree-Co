@@ -32,10 +32,14 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		</header>
 
 		<!-- Page Header -->
-		<section class="bg-green-700 text-white py-16">
-			<div class="container mx-auto px-4 text-center">
-				<h1 class="text-4xl font-bold mb-4">Contact Ironwood Tree Co</h1>
-				<p class="text-xl max-w-2xl mx-auto">Get your free estimate today - we're here to help with all your Tulsa area tree care needs</p>
+		<section class="relative bg-green-700 text-white py-16 overflow-hidden">
+			<div class="absolute inset-0 bg-black bg-opacity-50"></div>
+			<div class="absolute inset-0">
+				<img src="/images/0E3A4448.jpg" alt="Ironwood Tree Co professional tree removal operation with multiple trucks and equipment in residential Oklahoma neighborhood" class="w-full h-full object-cover">
+			</div>
+			<div class="relative z-10 container mx-auto px-4 text-center">
+				<h1 class="text-4xl font-bold mb-4 text-white drop-shadow-lg">Contact Ironwood Tree Co</h1>
+				<p class="text-xl max-w-2xl mx-auto text-white drop-shadow">Get your free estimate today - we're here to help with all your Tulsa area tree care needs</p>
 			</div>
 		</section>
 

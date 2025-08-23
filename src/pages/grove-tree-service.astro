@@ -53,10 +53,14 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		</header>
 
 		<!-- Page Header -->
-		<section class="bg-green-700 text-white py-16">
-			<div class="container mx-auto px-4 text-center">
-				<h1 class="text-4xl font-bold mb-4">Tree Service in Grove, Oklahoma</h1>
-				<p class="text-xl max-w-3xl mx-auto">Professional tree care services for Grove, Jay, and the beautiful Grand Lake area. Expert tree removal, pruning, and emergency services for Delaware County residents.</p>
+		<section class="relative bg-green-700 text-white py-16 overflow-hidden">
+			<div class="absolute inset-0 bg-black bg-opacity-50"></div>
+			<div class="absolute inset-0">
+				<img src="/images/0E3A4401.jpg" alt="Ironwood Tree Co bucket truck with emergency storm response equipment serving Grove and Grand Lake area with 918-344-0813 contact" class="w-full h-full object-cover">
+			</div>
+			<div class="relative z-10 container mx-auto px-4 text-center">
+				<h1 class="text-4xl font-bold mb-4 text-white drop-shadow-lg">Tree Service in Grove, Oklahoma</h1>
+				<p class="text-xl max-w-3xl mx-auto text-white drop-shadow">Professional tree care services for Grove, Jay, and the beautiful Grand Lake area. Expert tree removal, pruning, and emergency services for Delaware County residents.</p>
 			</div>
 		</section>
 

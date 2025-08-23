@@ -123,13 +123,17 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		</header>
 
 		<!-- Hero Section -->
-		<section class="bg-gradient-to-br from-green-600 to-green-800 text-white py-20">
-			<div class="container mx-auto px-4 text-center">
-				<h1 class="text-5xl font-bold mb-6">Professional Tree Services in Tulsa, OK</h1>
-				<p class="text-xl mb-8 max-w-2xl mx-auto">Expert tree removal, pruning, and care services throughout Tulsa, Broken Arrow, and surrounding Oklahoma areas. Licensed, insured, and committed to keeping your property safe and beautiful.</p>
+		<section class="relative bg-gradient-to-br from-green-600 to-green-800 text-white py-20 overflow-hidden">
+			<div class="absolute inset-0 bg-black bg-opacity-40"></div>
+			<div class="absolute inset-0">
+				<img src="/images/0E3A4108.jpg" alt="Ironwood Tree Co professional crew working with bucket truck and equipment at residential property in Tulsa" class="w-full h-full object-cover">
+			</div>
+			<div class="relative z-10 container mx-auto px-4 text-center">
+				<h1 class="text-5xl font-bold mb-6 text-white drop-shadow-lg">Professional Tree Services in Tulsa, OK</h1>
+				<p class="text-xl mb-8 max-w-2xl mx-auto text-white drop-shadow">Expert tree removal, pruning, and care services throughout Tulsa, Broken Arrow, and surrounding Oklahoma areas. Licensed, insured, and committed to keeping your property safe and beautiful.</p>
 				<div class="space-x-4">
-					<a href="/contact" class="bg-yellow-500 text-green-900 px-8 py-3 rounded-lg font-semibold hover:bg-yellow-400 transition duration-300">Get Free Estimate</a>
-					<a href="tel:918-344-0813" class="border-2 border-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-green-800 transition duration-300">Call Now</a>
+					<a href="/contact" class="bg-yellow-500 text-green-900 px-8 py-3 rounded-lg font-semibold hover:bg-yellow-400 transition duration-300 shadow-lg">Get Free Estimate</a>
+					<a href="tel:918-344-0813" class="border-2 border-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-green-800 transition duration-300 shadow-lg">Call Now</a>
 				</div>
 			</div>
 		</section>
@@ -139,18 +143,24 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 			<div class="container mx-auto px-4">
 				<h2 class="text-3xl font-bold text-center text-green-800 mb-12">Our Services</h2>
 				<div class="grid md:grid-cols-3 gap-8">
-					<div class="text-center p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
-						<div class="text-4xl mb-4">🪚</div>
+					<div class="text-center p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300 bg-white">
+						<div class="mb-4">
+							<img src="/images/0E3A4048.jpg" alt="Ironwood Tree Co professional tree service truck with equipment and 918-344-0813 contact information" class="w-full h-48 object-cover rounded-lg mb-4">
+						</div>
 						<h3 class="text-xl font-semibold mb-3 text-green-700">Tree Removal</h3>
 						<p class="text-gray-600">Safe and efficient removal of dangerous, diseased, or unwanted trees with professional equipment.</p>
 					</div>
-					<div class="text-center p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
-						<div class="text-4xl mb-4">✂️</div>
+					<div class="text-center p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300 bg-white">
+						<div class="mb-4">
+							<img src="/images/0E3A4256.jpg" alt="Ironwood Tree Co arborist in safety gear assessing residential tree pruning work" class="w-full h-48 object-cover rounded-lg mb-4">
+						</div>
 						<h3 class="text-xl font-semibold mb-3 text-green-700">Tree Pruning</h3>
 						<p class="text-gray-600">Expert pruning and trimming to maintain tree health, safety, and aesthetic appeal.</p>
 					</div>
-					<div class="text-center p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
-						<div class="text-4xl mb-4">🚨</div>
+					<div class="text-center p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300 bg-white">
+						<div class="mb-4">
+							<img src="/images/0E3A4312.jpg" alt="Emergency tree service response equipment ready for storm damage cleanup in Oklahoma" class="w-full h-48 object-cover rounded-lg mb-4">
+						</div>
 						<h3 class="text-xl font-semibold mb-3 text-green-700">Emergency Service</h3>
 						<p class="text-gray-600">24/7 emergency tree removal for storm damage and hazardous situations.</p>
 					</div>
