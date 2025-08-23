@@ -19,7 +19,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 			"@type": "LocalBusiness",
 			"@id": "https://tree-service-website-ihvpt1vda-ironwoodtcs-projects.vercel.app",
 			"name": "Ironwood Tree Co",
-			"image": "https://tree-service-website-ihvpt1vda-ironwoodtcs-projects.vercel.app/favicon.svg",
+			"image": "https://tree-service-website-ihvpt1vda-ironwoodtcs-projects.vercel.app/logo.svg",
+			"logo": "https://tree-service-website-ihvpt1vda-ironwoodtcs-projects.vercel.app/logo.svg",
 			"telephone": "(918) 344-0813",
 			"email": "ironwoodtreeco@gmail.com",
 			"url": "https://tree-service-website-ihvpt1vda-ironwoodtcs-projects.vercel.app",
@@ -108,7 +109,10 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		<header class="bg-green-800 text-white shadow-lg">
 			<nav class="container mx-auto px-4 py-4">
 				<div class="flex justify-between items-center">
-					<div class="text-2xl font-bold">🌳 Ironwood Tree Co</div>
+					<div class="flex items-center space-x-3">
+						<img src="/logo.svg" alt="Ironwood Tree Co Logo" class="h-10 w-auto">
+						<span class="text-2xl font-bold">Ironwood Tree Co</span>
+					</div>
 					<div class="hidden md:flex space-x-6">
 						<a href="/" class="hover:text-green-200">Home</a>
 						<a href="/services" class="hover:text-green-200">Services</a>
