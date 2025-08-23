@@ -1,0 +1,21 @@
+User-agent: *
+Allow: /
+
+# Sitemaps
+Sitemap: https://tree-service-website-ihvpt1vda-ironwoodtcs-projects.vercel.app/sitemap-index.xml
+Sitemap: https://tree-service-website-ihvpt1vda-ironwoodtcs-projects.vercel.app/sitemap-0.xml
+
+# Crawl-delay (optional)
+Crawl-delay: 1
+
+# Disallow common non-content files
+Disallow: /api/
+Disallow: /_astro/
+Disallow: /admin/
+Disallow: /private/
+Disallow: *.json$
+Disallow: *.xml$ 
+
+# Allow sitemap files specifically
+Allow: /sitemap*.xml
+Allow: /robots.txt

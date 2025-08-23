@@ -1,5 +1,5 @@
 ---
-
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <html lang="en">
@@ -8,15 +8,107 @@
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Professional Tree Services - Expert Tree Care & Removal</title>
-		<meta name="description" content="Professional tree services including tree removal, pruning, trimming, and emergency tree care. Licensed, insured, and experienced arborists serving your area.">
+		<link rel="canonical" href={canonicalURL} />
+		<title>Ironwood Tree Co - Professional Tree Services Tulsa | Tree Removal & Care</title>
+		<meta name="description" content="Ironwood Tree Co provides professional tree services in Tulsa, Broken Arrow, and surrounding Oklahoma areas. Expert tree removal, pruning, trimming, and emergency tree care. Licensed, insured, and locally owned.">
+		
+		<!-- Structured Data -->
+		<script type="application/ld+json">
+		{
+			"@context": "https://schema.org",
+			"@type": "LocalBusiness",
+			"@id": "https://tree-service-website-ihvpt1vda-ironwoodtcs-projects.vercel.app",
+			"name": "Ironwood Tree Co",
+			"image": "https://tree-service-website-ihvpt1vda-ironwoodtcs-projects.vercel.app/favicon.svg",
+			"telephone": "(918) 555-TREE",
+			"email": "info@ironwoodtreecompany.com",
+			"url": "https://tree-service-website-ihvpt1vda-ironwoodtcs-projects.vercel.app",
+			"address": {
+				"@type": "PostalAddress",
+				"addressLocality": "Tulsa",
+				"addressRegion": "OK",
+				"addressCountry": "US"
+			},
+			"geo": {
+				"@type": "GeoCoordinates",
+				"latitude": 36.1540,
+				"longitude": -95.9928
+			},
+			"openingHours": [
+				"Mo-Fr 07:00-18:00",
+				"Sa 08:00-16:00"
+			],
+			"priceRange": "$$",
+			"description": "Professional tree services in Tulsa, OK including tree removal, pruning, trimming, stump grinding, and emergency tree care.",
+			"areaServed": [
+				{
+					"@type": "City",
+					"name": "Tulsa",
+					"addressRegion": "OK"
+				},
+				{
+					"@type": "City", 
+					"name": "Broken Arrow",
+					"addressRegion": "OK"
+				},
+				{
+					"@type": "City",
+					"name": "Claremore", 
+					"addressRegion": "OK"
+				},
+				{
+					"@type": "City",
+					"name": "Bartlesville",
+					"addressRegion": "OK"
+				}
+			],
+			"hasOfferCatalog": {
+				"@type": "OfferCatalog",
+				"name": "Tree Services",
+				"itemListElement": [
+					{
+						"@type": "Offer",
+						"itemOffered": {
+							"@type": "Service",
+							"name": "Tree Removal",
+							"description": "Safe and efficient removal of dangerous, diseased, or unwanted trees"
+						}
+					},
+					{
+						"@type": "Offer", 
+						"itemOffered": {
+							"@type": "Service",
+							"name": "Tree Pruning and Trimming",
+							"description": "Expert pruning and trimming to maintain tree health and safety"
+						}
+					},
+					{
+						"@type": "Offer",
+						"itemOffered": {
+							"@type": "Service", 
+							"name": "Emergency Tree Service",
+							"description": "24/7 emergency tree removal for storm damage and hazardous situations"
+						}
+					},
+					{
+						"@type": "Offer",
+						"itemOffered": {
+							"@type": "Service",
+							"name": "Stump Grinding",
+							"description": "Complete stump removal and grinding services"
+						}
+					}
+				]
+			}
+		}
+		</script>
 	</head>
 	<body class="bg-green-50">
 		<!-- Header -->
 		<header class="bg-green-800 text-white shadow-lg">
 			<nav class="container mx-auto px-4 py-4">
 				<div class="flex justify-between items-center">
-					<div class="text-2xl font-bold">🌳 TreePro Services</div>
+					<div class="text-2xl font-bold">🌳 Ironwood Tree Co</div>
 					<div class="hidden md:flex space-x-6">
 						<a href="/" class="hover:text-green-200">Home</a>
 						<a href="/services" class="hover:text-green-200">Services</a>
@@ -33,11 +125,11 @@
 		<!-- Hero Section -->
 		<section class="bg-gradient-to-br from-green-600 to-green-800 text-white py-20">
 			<div class="container mx-auto px-4 text-center">
-				<h1 class="text-5xl font-bold mb-6">Professional Tree Services</h1>
-				<p class="text-xl mb-8 max-w-2xl mx-auto">Expert tree removal, pruning, and care services. Licensed, insured, and committed to keeping your property safe and beautiful.</p>
+				<h1 class="text-5xl font-bold mb-6">Professional Tree Services in Tulsa, OK</h1>
+				<p class="text-xl mb-8 max-w-2xl mx-auto">Expert tree removal, pruning, and care services throughout Tulsa, Broken Arrow, and surrounding Oklahoma areas. Licensed, insured, and committed to keeping your property safe and beautiful.</p>
 				<div class="space-x-4">
 					<a href="/contact" class="bg-yellow-500 text-green-900 px-8 py-3 rounded-lg font-semibold hover:bg-yellow-400 transition duration-300">Get Free Estimate</a>
-					<a href="tel:555-TREE-PRO" class="border-2 border-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-green-800 transition duration-300">Call Now</a>
+					<a href="tel:918-555-TREE" class="border-2 border-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-green-800 transition duration-300">Call Now</a>
 				</div>
 			</div>
 		</section>
@@ -70,7 +162,7 @@
 		<section class="py-16 bg-green-100">
 			<div class="container mx-auto px-4">
 				<div class="max-w-4xl mx-auto">
-					<h2 class="text-3xl font-bold text-center text-green-800 mb-12">Why Choose TreePro Services?</h2>
+					<h2 class="text-3xl font-bold text-center text-green-800 mb-12">Why Choose Ironwood Tree Co?</h2>
 					<div class="grid md:grid-cols-2 gap-8">
 						<div class="flex items-start space-x-4">
 							<div class="text-2xl text-green-600">✓</div>
@@ -112,7 +204,7 @@
 				<p class="text-xl mb-8">Contact us today for a free estimate on your tree service needs.</p>
 				<div class="space-x-4">
 					<a href="/contact" class="bg-yellow-500 text-green-900 px-8 py-3 rounded-lg font-semibold hover:bg-yellow-400 transition duration-300">Get Your Free Estimate</a>
-					<a href="tel:555-TREE-PRO" class="border-2 border-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-green-800 transition duration-300">(555) TREE-PRO</a>
+					<a href="tel:918-555-TREE" class="border-2 border-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-green-800 transition duration-300">(918) 555-TREE</a>
 				</div>
 			</div>
 		</section>
@@ -122,8 +214,8 @@
 			<div class="container mx-auto px-4">
 				<div class="grid md:grid-cols-3 gap-8">
 					<div>
-						<h3 class="text-xl font-semibold mb-4">TreePro Services</h3>
-						<p class="text-green-200">Professional tree care services you can trust. Licensed, insured, and committed to excellence.</p>
+						<h3 class="text-xl font-semibold mb-4">Ironwood Tree Co</h3>
+						<p class="text-green-200">Professional tree care services you can trust. Licensed, insured, and committed to excellence throughout Tulsa and surrounding Oklahoma areas.</p>
 					</div>
 					<div>
 						<h3 class="text-xl font-semibold mb-4">Quick Links</h3>
@@ -137,14 +229,14 @@
 					<div>
 						<h3 class="text-xl font-semibold mb-4">Contact Info</h3>
 						<div class="space-y-2 text-green-200">
-							<p>📞 (555) TREE-PRO</p>
-							<p>✉️ info@treepro.com</p>
-							<p>📍 Your City, State</p>
+							<p>📞 (918) 555-TREE</p>
+							<p>✉️ info@ironwoodtreecompany.com</p>
+							<p>📍 Tulsa, Oklahoma</p>
 						</div>
 					</div>
 				</div>
 				<div class="border-t border-green-700 mt-8 pt-8 text-center text-green-200">
-					<p>&copy; 2024 TreePro Services. All rights reserved.</p>
+					<p>&copy; 2024 Ironwood Tree Co. All rights reserved.</p>
 				</div>
 			</div>
 		</footer>
